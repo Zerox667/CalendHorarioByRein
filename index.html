@@ -28,6 +28,17 @@
     --accent-color: #4a7c59;
     --accent-border: #6abf7a;
     --week-num-color: #8ce09e;
+    --brand-bar-height: 44px;
+    --sub-bar-height: 44px;
+    --top-stack-height: 88px;
+    --cal-month-bar-height: 40px;
+    --cal-toolbar-height: 42px;
+    --week-nav-bar-height: 40px;
+    --week-toolbar-height: 42px;
+    --day-nav-bar-height: 40px;
+    --day-toolbar-height: 42px;
+    --day-brush-bar-height: 40px;
+    --day-head-bar-height: 36px;
     --font-display: 'Outfit', 'Segoe UI', system-ui, sans-serif;
     --font-body: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
   }
@@ -36,7 +47,7 @@
 
   html, body {
     max-width: 100vw;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
@@ -45,37 +56,41 @@
     color: var(--text-main);
     margin: 0;
     min-height: 100vh;
+    padding-top: var(--top-stack-height);
     padding-bottom: 64px;
     display: flex;
     flex-direction: column;
     transition: background-color 0.2s ease, color 0.2s ease;
   }
 
+  /* BARRA SUPERIOR 1: TÍTULO Y BOTÓN DE BORRADO */
   header {
     background: var(--bg-surface);
-    padding: 10px 15px;
+    padding: 6px 14px;
     display: flex;
     gap: 8px;
     align-items: center;
-    flex-wrap: wrap;
-    border-bottom: 2px solid var(--border-color);
-    position: sticky;
+    border-bottom: 1px solid var(--border-color);
+    position: fixed;
     top: 0;
-    z-index: 40;
-    max-width: 100%;
+    left: 0;
+    right: 0;
+    height: var(--brand-bar-height);
+    z-index: 62;
+    width: 100%;
+    max-width: 100vw;
   }
 
   header h1 {
     margin: 0;
     font-family: var(--font-display);
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 700;
     letter-spacing: 0.4px;
-    flex-grow: 1;
     display: flex;
     align-items: center;
     gap: 6px;
-    min-width: 0;
+    white-space: nowrap;
   }
 
   .brand-title {
@@ -85,15 +100,43 @@
     color: transparent;
   }
 
+  /* BARRA SUPERIOR 2: HERRAMIENTAS DESLIZABLES EN UNA SOLA LÍNEA */
+  .topActionBar {
+    background: var(--bg-surface);
+    padding: 6px 12px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    border-bottom: 2px solid var(--border-color);
+    position: fixed;
+    top: var(--brand-bar-height);
+    left: 0;
+    right: 0;
+    height: var(--sub-bar-height);
+    z-index: 61;
+    width: 100%;
+    max-width: 100vw;
+  }
+  .topActionBar::-webkit-scrollbar { display: none; }
+  .topActionBar > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
   /* Botón oculto / discreto en el título */
   #secretResetBtn {
     background: transparent;
     border: none;
     color: var(--text-muted);
     opacity: 0.55;
-    font-size: 11px;
+    font-size: 12px;
     cursor: pointer;
-    padding: 2px 4px;
+    padding: 2px 5px;
     border-radius: 3px;
     transition: color 0.3s, opacity 0.3s;
   }
@@ -131,7 +174,7 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 6px;
     padding: 6px 10px;
-    z-index: 50;
+    z-index: 55;
     touch-action: pan-y;
     user-select: none;
   }
@@ -150,24 +193,81 @@
   /* VISTAS PRINCIPALES */
   .view-section {
     display: none;
-    padding: 15px;
+    padding: 8px 15px 15px;
     flex-grow: 1;
     width: 100%;
     max-width: 100vw;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   .view-section.active-view { display: block; }
 
-  /* VISTA CALENDARIO */
-  .calHeader {
+  /* VISTA CALENDARIO: DOS BARRAS FIJAS + DÍAS FIJOS */
+  .calMonthBar {
+    position: sticky;
+    top: var(--top-stack-height);
+    z-index: 42;
+    background: var(--bg-app);
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
-    flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    min-height: var(--cal-month-bar-height);
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border-color);
   }
-  .calHeaderGroup { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .calMonthBar::-webkit-scrollbar { display: none; }
+  .calMonthBar > * {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .calScrollToolbar {
+    position: sticky;
+    top: calc(var(--top-stack-height) + var(--cal-month-bar-height));
+    z-index: 41;
+    background: var(--bg-app);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    min-height: var(--cal-toolbar-height);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border-color);
+    width: 100%;
+  }
+  .calScrollToolbar::-webkit-scrollbar { display: none; }
+  .calScrollToolbar > select,
+  .calScrollToolbar > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .calDayNamesRow {
+    position: sticky;
+    top: calc(var(--top-stack-height) + var(--cal-month-bar-height) + var(--cal-toolbar-height));
+    z-index: 40;
+    background: var(--bg-app);
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+    width: 100%;
+    padding: 5px 0;
+    border-bottom: 2px solid var(--border-color);
+    margin-bottom: 6px;
+  }
+  .calSwipeArea {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    touch-action: pan-y;
+  }
   .calGrid {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -178,7 +278,7 @@
     text-align: center;
     font-weight: bold;
     color: var(--text-muted);
-    padding: 4px;
+    padding: 3px 2px;
     font-size: 12px;
     min-width: 0;
   }
@@ -215,51 +315,151 @@
   .calDay .mini.eval { color: #ffcc66; font-weight: bold; background: #443b22; }
   .calDay .mini.note { color: #e2b8ff; font-style: italic; background: #332244; }
 
-  /* VISTA DÍA */
-  .dayHeader {
+  /* VISTA DÍA: BARRAS FIJAS DESLIZABLES + ENCABEZADO FIJO */
+  .dayNavBar {
+    position: sticky;
+    top: var(--top-stack-height);
+    z-index: 44;
+    background: var(--bg-app);
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    margin-bottom: 10px;
-    flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    min-height: var(--day-nav-bar-height);
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border-color);
     width: 100%;
   }
-  .dayDateNav {
+  .dayNavBar::-webkit-scrollbar { display: none; }
+  .dayNavBar > * {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .dayNavBar h2 {
+    margin: 0 4px;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .dayScrollToolbar {
+    position: sticky;
+    top: calc(var(--top-stack-height) + var(--day-nav-bar-height));
+    z-index: 43;
+    background: var(--bg-app);
     display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    min-height: var(--day-toolbar-height);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border-color);
+    width: 100%;
+  }
+  .dayScrollToolbar::-webkit-scrollbar { display: none; }
+  .dayScrollToolbar > button,
+  .dayScrollToolbar > select {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .dayBrushTrack {
+    display: none;
     align-items: center;
     gap: 8px;
-    min-width: 0;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    background: var(--bg-app);
+    width: 100%;
   }
-  .dayHeader h2 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: 16px;
-    min-width: 0;
+  .dayBrushTrack::-webkit-scrollbar { display: none; }
+  .dayBrushTrack > * {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  #dayView.editing-mode .dayBrushTrack {
+    display: flex;
+  }
+
+  .dayWorkBrushBar {
+    position: sticky;
+    top: calc(var(--top-stack-height) + var(--day-nav-bar-height) + var(--day-toolbar-height));
+    z-index: 42;
+    min-height: var(--day-brush-bar-height);
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .dayStudyBrushBar {
+    position: sticky;
+    top: calc(var(--top-stack-height) + var(--day-nav-bar-height) + var(--day-toolbar-height) + var(--day-brush-bar-height));
+    z-index: 41;
+    min-height: var(--day-brush-bar-height);
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .dayColsHeadRow {
+    position: sticky;
+    top: calc(var(--top-stack-height) + var(--day-nav-bar-height) + var(--day-toolbar-height));
+    z-index: 40;
+    background: var(--bg-app);
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4px;
+    width: 100%;
+    min-width: 380px;
+    padding: 5px 0 6px;
+    border-bottom: 2px solid var(--border-color);
+    margin-bottom: 4px;
+  }
+
+  #dayView.editing-mode .dayColsHeadRow {
+    top: calc(var(--top-stack-height) + var(--day-nav-bar-height) + var(--day-toolbar-height) + (var(--day-brush-bar-height) * 2));
+  }
+
+  .daySwipeZone {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    touch-action: pan-y;
   }
 
   .dayGridWrapper {
     width: 100%;
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
+  .dayGridWrapper::-webkit-scrollbar { display: none; }
 
   .cols {
     display: grid;
-    grid-template-columns: 84px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: 112px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
     gap: 4px;
     width: 100%;
-    max-width: 100%;
+    min-width: 380px;
   }
   .colHead {
     text-align: center;
     font-weight: bold;
-    padding: 6px 4px;
+    padding: 5px 4px;
     border-radius: 4px;
     background: var(--bg-surface);
     border: 1px solid var(--border-color);
-    font-size: 12px;
+    font-size: 11px;
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -276,8 +476,6 @@
     color: var(--text-muted);
     line-height: 24px;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
     min-width: 0;
   }
   .cell {
@@ -302,39 +500,82 @@
   .cell.estudio { background: #354a5c; border-color: #4a6a8a; }
   .cell.resultado { cursor: default; }
 
-  .brushBar {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-    margin-bottom: 10px;
-    flex-wrap: wrap;
-    font-size: 12px;
-    width: 100%;
-  }
   .dayTools { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
 
-  /* VISTA SEMANAL */
-  .weekHeader {
+  /* VISTA SEMANAL: DOS BARRAS FIJAS + ENCABEZADO DE DÍAS FIJO + HORARIO DESLIZABLE */
+  .weekNavBar {
+    position: sticky;
+    top: var(--top-stack-height);
+    z-index: 42;
+    background: var(--bg-app);
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    margin-bottom: 10px;
-    flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    min-height: var(--week-nav-bar-height);
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border-color);
     width: 100%;
+  }
+  .weekNavBar::-webkit-scrollbar { display: none; }
+  .weekNavBar > * {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .weekScrollToolbar {
+    position: sticky;
+    top: calc(var(--top-stack-height) + var(--week-nav-bar-height));
+    z-index: 41;
+    background: var(--bg-app);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    min-height: var(--week-toolbar-height);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border-color);
+    width: 100%;
+  }
+  .weekScrollToolbar::-webkit-scrollbar { display: none; }
+  .weekScrollToolbar > select,
+  .weekScrollToolbar > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .weekFixedTop {
+    position: sticky;
+    top: calc(var(--top-stack-height) + var(--week-nav-bar-height) + var(--week-toolbar-height));
+    z-index: 40;
+    background: var(--bg-app);
+    display: grid;
+    grid-template-columns: 74px repeat(7, minmax(0, 1fr));
+    gap: 3px;
+    width: 100%;
+    padding: 5px 0 6px;
+    border-bottom: 2px solid var(--border-color);
+    margin-bottom: 4px;
   }
   .weekSwipeZone {
     width: 100%;
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
     touch-action: pan-y;
   }
   .weekGrid {
     display: grid;
-    grid-template-columns: 72px repeat(7, minmax(0, 1fr));
+    grid-template-columns: 74px repeat(7, minmax(0, 1fr));
     gap: 3px;
     width: 100%;
-    max-width: 100%;
   }
   .weekCornerBox {
     background: var(--bg-surface);
@@ -391,38 +632,85 @@
   .weekColHead .dn { display: block; font-size: 13px; }
   .weekColHead .btnOpenNotesWeek { background: var(--accent-color); color: #fff; border: none; font-size: 8px; padding: 2px; margin-top: 2px; border-radius: 2px; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+  .weekHourScroll {
+    height: 22px;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    display: flex;
+    align-items: center;
+  }
+  .weekHourScroll::-webkit-scrollbar { display: none; }
+
   .weekHourLabel {
     text-align: right;
-    padding: 2px 4px;
-    font-size: 8px;
+    padding: 0 4px;
+    font-size: 9px;
     color: var(--text-muted);
-    line-height: 20px;
+    line-height: 22px;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    min-width: 0;
+    width: 100%;
+    flex-shrink: 0;
   }
   .weekCell {
-    height: 20px;
+    height: 22px;
     min-width: 0;
     max-width: 100%;
     border-radius: 2px;
     background: var(--bg-card);
     border: 1px solid var(--border-color);
     cursor: pointer;
-    font-size: 8px;
-    overflow: hidden;
+    font-size: 9px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
     white-space: nowrap;
-    text-overflow: ellipsis;
-    padding: 0 2px;
-    line-height: 18px;
+    padding: 0 3px;
+    line-height: 20px;
     position: relative;
     color: #fff;
     user-select: none;
     -webkit-user-select: none;
     -webkit-touch-callout: none;
   }
+  .weekCell::-webkit-scrollbar { display: none; }
   .weekCell.mixed { background: var(--bg-control); border-color: var(--border-color); }
+
+  /* CENTRO DE NOTAS Y EVALUACIONES ORDENADO POR FECHA */
+  .allNotesDateGroup {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 18px;
+  }
+  .allNotesDateHeader {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--week-num-color);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .allNotesEntryBlock {
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    margin-bottom: 10px;
+  }
+  .allNotesEntryBlock:last-child {
+    margin-bottom: 0;
+  }
 
   /* MODALES Y ELEMENTOS AUXILIARES */
   .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 100; justify-content: center; align-items: center; }
@@ -574,29 +862,61 @@
   .blkHead { display: grid; grid-template-columns: 1fr 1fr 1fr 30px; gap: 4px; font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
 
   @media (max-width: 768px) {
-    header { padding: 8px 10px; }
-    header h1 { font-size: 17px; }
+    :root {
+      --brand-bar-height: 40px;
+      --sub-bar-height: 40px;
+      --top-stack-height: 80px;
+      --cal-month-bar-height: 36px;
+      --cal-toolbar-height: 38px;
+      --week-nav-bar-height: 36px;
+      --week-toolbar-height: 38px;
+      --day-nav-bar-height: 36px;
+      --day-toolbar-height: 38px;
+      --day-brush-bar-height: 36px;
+      --day-head-bar-height: 34px;
+    }
+    header { padding: 4px 12px; }
+    header h1 { font-size: 16px; }
+    .topActionBar { padding: 4px 10px; }
     button, select, input { font-size: 11px; padding: 4px 6px; }
-    .view-section { padding: 8px; }
+    .view-section { padding: 6px 10px 12px; }
     .calDay { min-height: 60px; padding: 3px; font-size: 9px; }
     .calDay .dayNum { font-size: 11px; }
-    .cols { grid-template-columns: 62px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 2px; }
-    .weekGrid { grid-template-columns: 52px repeat(7, minmax(0, 1fr)); gap: 2px; }
+    .dayNavBar h2 { font-size: 13px; }
+    .dayColsHeadRow, .cols { grid-template-columns: 98px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 2px; min-width: 350px; }
+    .hourLabel { font-size: 9px; padding: 2px 4px; }
+    .weekFixedTop, .weekGrid { grid-template-columns: 58px repeat(7, minmax(0, 1fr)); gap: 2px; }
     .weekCornerNum { font-size: 12px; }
     .themeSwatches { grid-template-columns: 1fr; }
   }
 
   @media (max-height: 500px) and (orientation: landscape) {
+    :root {
+      --brand-bar-height: 34px;
+      --sub-bar-height: 36px;
+      --top-stack-height: 70px;
+      --cal-month-bar-height: 32px;
+      --cal-toolbar-height: 34px;
+      --week-nav-bar-height: 32px;
+      --week-toolbar-height: 34px;
+      --day-nav-bar-height: 32px;
+      --day-toolbar-height: 34px;
+      --day-brush-bar-height: 32px;
+      --day-head-bar-height: 30px;
+    }
     body { padding-bottom: 46px; }
     .bottomNavBar { height: 42px; padding: 4px 8px; }
     .bottomNavBar .nav-mode-btn { font-size: 11px; padding: 3px 6px; }
-    header { padding: 4px 10px; }
-    header h1 { font-size: 15px; }
-    .weekGrid { grid-template-columns: 52px repeat(7, minmax(0, 1fr)); gap: 2px; }
-    .cols { grid-template-columns: 62px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 2px; }
-    .hourLabel, .weekHourLabel { font-size: 8px; line-height: 16px; padding: 0 2px; }
+    header { padding: 2px 10px; }
+    header h1 { font-size: 14px; }
+    .topActionBar { padding: 2px 8px; }
+    .weekFixedTop, .weekGrid { grid-template-columns: 58px repeat(7, minmax(0, 1fr)); gap: 2px; }
+    .dayColsHeadRow, .cols { grid-template-columns: 98px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 2px; min-width: 350px; }
+    .hourLabel { font-size: 8px; line-height: 16px; padding: 0 2px; }
+    .weekHourScroll, .weekCell { height: 18px; }
+    .weekHourLabel { font-size: 8px; line-height: 18px; padding: 0 2px; }
     .cell { height: 16px; font-size: 8px; }
-    .weekCell { height: 16px; font-size: 7px; line-height: 14px; }
+    .weekCell { font-size: 8px; line-height: 16px; }
     .colHead { padding: 2px; font-size: 10px; }
     .calDay { min-height: 40px; padding: 2px; font-size: 8px; }
     .calDay .mini { font-size: 7px; }
@@ -611,67 +931,80 @@
     <span class="brand-title">My Kalend Temps</span>
     <button id="secretResetBtn" title="Restablecer sistema" onclick="triggerSecretReset()">⚙</button>
   </h1>
+</header>
+
+<div class="topActionBar" id="topActionBar" aria-label="Herramientas principales">
+  <button id="openAllNotesCenterBtn" style="background:#543875; border-color:#8761b5; color:#fff;">Notas y Eval.</button>
   <button id="openSubjects" style="background:#2a3a4a; border-color:#4a6a8a; color:#fff;">Configurar Materias</button>
   <button id="openBlocks" style="display:none;">Bloques horarios</button>
   <button id="exportBtn">Exportar</button>
   <button id="importBtn">Importar</button>
   <button id="openAppearanceBtn" style="background:#3d3254; border-color:#725ca1; color:#fff;">Apariencia</button>
   <input type="file" id="importFile" style="display:none" accept=".json">
-</header>
+</div>
 
 <!-- VISTA CALENDARIO -->
 <div id="calendarView" class="view-section active-view">
-  <div class="calHeader">
-    <div class="calHeaderGroup">
-      <button id="prevMonth">&laquo;</button>
-      <span id="monthLabel" style="font-size:18px; font-weight:bold; margin:0 6px;"></span>
-      <button id="nextMonth">&raquo;</button>
-      <button id="calCurrentMonth">Mes actual</button>
-    </div>
-    <div class="calHeaderGroup">
-      <select id="calFilterWork" class="globalWorkFilter" title="Filtrar trabajo / usuario">
-        <option value="">Mostrar: Todos</option>
-      </select>
-      <button id="openPattern" style="background:#4a2a6a; border-color:#7a4abf; color:#fff;">Configurar patrones</button>
-      <button id="exportCalImg" style="background:#2a4a3e; border-color:#3a6a5a; color:#fff;">Guardar Calendario (Imagen)</button>
-    </div>
+  <div class="calMonthBar">
+    <button id="prevMonth">&laquo;</button>
+    <span id="monthLabel" style="font-size:16px; font-weight:bold; margin:0 4px;"></span>
+    <button id="nextMonth">&raquo;</button>
+    <button id="calCurrentMonth">Mes actual</button>
   </div>
-  <div class="hint" style="margin-bottom:8px;">Toca un día para abrirlo o deja presionado para ver su resumen completo.</div>
-  <div class="calGrid" id="calGrid"></div>
+
+  <div class="calScrollToolbar" id="calScrollToolbar">
+    <select id="calFilterWork" class="globalWorkFilter" title="Filtrar trabajo / usuario">
+      <option value="">Mostrar: Todos</option>
+    </select>
+    <button id="openPattern" style="background:#4a2a6a; border-color:#7a4abf; color:#fff;">Configurar patrones</button>
+    <button id="exportCalImg" style="background:#2a4a3e; border-color:#3a6a5a; color:#fff;">Guardar Calendario (Imagen)</button>
+  </div>
+
+  <div class="calDayNamesRow" id="calDayNamesRow"></div>
+  <div class="hint" style="margin:4px 0 6px;">Toca un día para abrirlo o deja presionado para ver su resumen completo.</div>
+  <div class="calSwipeArea" id="calSwipeArea">
+    <div class="calGrid" id="calGrid"></div>
+  </div>
 </div>
 
 <!-- VISTA DÍA -->
 <div id="dayView" class="view-section">
-  <div class="dayHeader">
-    <div class="dayDateNav">
-      <button id="prevDayBtn" title="Día anterior">&laquo;</button>
-      <h2 id="dayTitle">&mdash;</h2>
-      <button id="nextDayBtn" title="Día siguiente">&raquo;</button>
-      <button id="dayTodayBtn">Hoy</button>
-    </div>
-    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-      <button id="lockBtn" class="lock-active" title="Bloquear o desbloquear edici&oacute;n de celdas">&#128274; Bloqueado (Solo ver)</button>
-      <select id="dayFilterWork" class="globalWorkFilter" title="Filtrar trabajo">
-        <option value="">Mostrar: Todos</option>
-      </select>
-      <button id="openDayNotesModal" style="background:#4a7c59; border:none; color:#fff; font-weight:bold;">+ Notas y Evaluaciones</button>
-      <select id="dayPriority">
-        <option value="trabajo">Prioridad día: Trabajo</option>
-        <option value="estudio">Prioridad día: Estudio</option>
-      </select>
-    </div>
+  <div class="dayNavBar" id="dayNavBar">
+    <button id="prevDayBtn" title="Día anterior">&laquo;</button>
+    <h2 id="dayTitle">&mdash;</h2>
+    <button id="nextDayBtn" title="Día siguiente">&raquo;</button>
+    <button id="dayTodayBtn">Ir a día actual</button>
   </div>
 
-  <div class="brushBar">
-    <label>Trabajo (Pincel):</label>
+  <div class="dayScrollToolbar" id="dayScrollToolbar">
+    <button id="lockBtn" class="lock-active" title="Cambiar entre Modo Bloqueo y Modo Edición">&#128274; Modo Bloqueo</button>
+    <button id="openDayNotesModal" style="background:#4a7c59; border:none; color:#fff; font-weight:bold;">+ Notas y Evaluación Aquí</button>
+    <select id="dayFilterWork" class="globalWorkFilter" title="Mostrar Trabajos">
+      <option value="">Mostrar: Trabajos</option>
+    </select>
+    <select id="dayPriority" title="Prioridad Día">
+      <option value="trabajo">Prioridad Día: Trabajo</option>
+      <option value="estudio">Prioridad Día: Estudio</option>
+    </select>
+  </div>
+
+  <div class="dayBrushTrack dayWorkBrushBar" id="dayWorkBrushBar" aria-label="Trabajo Pincel">
+    <label for="dayWorkSelect">Trabajo Pincel:</label>
     <select id="dayWorkSelect"></select>
-    <label>Estudio (Materia):</label>
-    <select id="daySubjectSelect"></select>
-    <span class="hint" id="editHint">Modo bloqueo activo: no se puede editar ni pintar celdas.</span>
+    <span class="hint" id="editHint">Modo Edición activo: arrastra para pintar celdas.</span>
   </div>
 
-  <div class="dayGridWrapper">
-    <div class="cols" id="cols"></div>
+  <div class="dayBrushTrack dayStudyBrushBar" id="dayStudyBrushBar" aria-label="Estudio Pincel Materia">
+    <label for="daySubjectSelect">Estudio (Pincel Materia):</label>
+    <select id="daySubjectSelect"></select>
+  </div>
+
+  <div class="dayColsHeadRow" id="dayColsHeadRow"></div>
+
+  <div class="daySwipeZone" id="daySwipeZone">
+    <div class="dayGridWrapper">
+      <div class="cols" id="cols"></div>
+    </div>
   </div>
 
   <div class="dayTools" id="dayToolsContainer" style="display:none; margin-top:15px;">
@@ -687,21 +1020,22 @@
 
 <!-- VISTA SEMANAL -->
 <div id="weekView" class="view-section">
-  <div class="weekHeader">
-    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-      <button id="prevWeek">&laquo;</button>
-      <span id="weekLabel" style="font-size:16px; font-weight:bold; margin:0 6px;"></span>
-      <button id="nextWeek">&raquo;</button>
-      <button id="weekToday">Ir a semana actual</button>
-    </div>
-    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-      <select id="weekFilterWork" class="globalWorkFilter" title="Filtrar trabajo">
-        <option value="">Mostrar: Todos</option>
-      </select>
-      <button id="exportWeekImg" style="background:#2a4a3e; border-color:#3a6a5a; color:#fff;">Guardar Semana (Imagen)</button>
-    </div>
+  <div class="weekNavBar" id="weekNavBar">
+    <button id="prevWeek">&laquo;</button>
+    <span id="weekLabel" style="font-size:15px; font-weight:bold; margin:0 4px;"></span>
+    <button id="nextWeek">&raquo;</button>
+    <button id="weekToday">Ir a semana actual</button>
   </div>
-  <div class="hint" style="margin-bottom:8px;">Toca una hora para ir al día o deja presionado para ver materia, notas y evaluaciones.</div>
+
+  <div class="weekScrollToolbar" id="weekScrollToolbar">
+    <select id="weekFilterWork" class="globalWorkFilter" title="Mostrar: Trabajos">
+      <option value="">Mostrar: Trabajos</option>
+    </select>
+    <button id="exportWeekImg" style="background:#2a4a3e; border-color:#3a6a5a; color:#fff;">Guardar Semana</button>
+  </div>
+
+  <div class="weekFixedTop" id="weekFixedTop"></div>
+  <div class="hint" style="margin:2px 0 6px;">Desliza horizontalmente en cualquier hora para moverlas todas juntas, toca para ir al día o deja presionado para ver detalles.</div>
   <div class="weekSwipeZone" id="weekSwipeZone">
     <div class="weekGrid" id="weekGrid"></div>
   </div>
@@ -713,6 +1047,54 @@
   <button id="navWeek" class="nav-mode-btn">Semana</button>
   <button id="navDay" class="nav-mode-btn">D&iacute;a</button>
 </nav>
+
+<!-- Modal Centro General de Notas y Evaluaciones Ordenado por Fecha -->
+<div id="allNotesCenterModal" class="modal">
+  <div class="modalBox" style="max-width: 620px;">
+    <h3>Notas y Evaluaciones por Fecha</h3>
+    <p class="hint">Consulta o agrega notas y evaluaciones en cualquier fecha, ordenadas cronológicamente y separadas entre sí.</p>
+
+    <div class="inspectorSection" style="margin-top:8px;">
+      <div class="inspectorSectionTitle">Agregar nueva entrada en una fecha</div>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:8px;">
+        <div>
+          <label style="margin-top:0;">Fecha:</label>
+          <input type="date" id="centerEntryDate">
+        </div>
+        <div>
+          <label style="margin-top:0;">Tipo:</label>
+          <select id="centerEntryType">
+            <option value="note">Nota libre</option>
+            <option value="eval">Evaluación / Tarea</option>
+          </select>
+        </div>
+        <div id="centerSubjectBox" style="display:none;">
+          <label style="margin-top:0;">Materia:</label>
+          <select id="centerSubjectSelect"></select>
+        </div>
+      </div>
+      <label>Contenido / Título:</label>
+      <input type="text" id="centerEntryText" placeholder="Escribe la nota o evaluación...">
+      <div class="row" style="margin-top:10px;">
+        <button type="button" id="centerAddEntryBtn" style="width:100%; background:#4a7c59; border-color:#6abf7a; color:#fff; font-weight:bold;">+ Guardar en fecha seleccionada</button>
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:12px; flex-wrap:wrap;">
+      <span class="hint">Orden:</span>
+      <select id="centerSortOrder" style="width:auto;">
+        <option value="asc">Más próxima / antigua primero</option>
+        <option value="desc">Más lejana / reciente primero</option>
+      </select>
+    </div>
+
+    <div id="allNotesGroupedList" style="margin-top:12px;"></div>
+
+    <div class="row" style="margin-top:16px;">
+      <button type="button" id="closeAllNotesCenterBtn" style="width:100%;">Cerrar</button>
+    </div>
+  </div>
+</div>
 
 <!-- Modal Aplicar Horas de Trabajo Hasta Fecha o Infinito -->
 <div id="applyWorkScopeModal" class="modal">
@@ -1091,6 +1473,18 @@ function formatHour12(timeStr) {
   return `${h}:${m} ${ampm}`;
 }
 
+function capitalizeInitials(str) {
+  return str.replace(/\b\w+/g, word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase());
+}
+
+function formatShortDayTitle(iso) {
+  const d = parseISO(iso);
+  const diasCortos = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+  const mesesCortos = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+  const raw = `${diasCortos[d.getDay()]} ${d.getDate()} de ${mesesCortos[d.getMonth()]} de ${d.getFullYear()}`;
+  return capitalizeInitials(raw);
+}
+
 function defaultBlocks() {
   const arr = [];
   for (let h = 0; h < 24; h++) {
@@ -1172,7 +1566,9 @@ document.getElementById('themeLightPresetBtn').onclick = () => {
   syncAppearanceModalInputs(Object.assign({}, LIGHT_THEME_DEFAULTS, { fontPreset: currentFont }));
 };
 
-document.getElementById('themeResetBtn').onclick = () => {
+document.getElementById('themeResetBtn').onclick = async () => {
+  const ok = await showAppConfirm('¿Restablecer los colores y apariencia al tema oscuro predeterminado?');
+  if (!ok) return;
   syncAppearanceModalInputs(Object.assign({}, DARK_THEME_DEFAULTS));
 };
 
@@ -1468,7 +1864,6 @@ function getMondayOf(date) {
   return d;
 }
 
-// Determina el mes dominante (mayoría de días de la semana) y su número de semana del mes
 function getDominantMonthWeekInfo(mondayDate) {
   const counts = {};
   for (let i = 0; i < 7; i++) {
@@ -1510,6 +1905,186 @@ function getDominantMonthWeekInfo(mondayDate) {
   const weekNum = Math.max(1, Math.min(6, Math.ceil((dayRef + startOffset) / 7)));
   return { year: dominant.year, month: dominant.month, weekNum };
 }
+
+// ==================== CENTRO GENERAL DE NOTAS Y EVALUACIONES POR FECHA ====================
+const allNotesCenterModal = document.getElementById('allNotesCenterModal');
+const centerEntryType = document.getElementById('centerEntryType');
+const centerSubjectBox = document.getElementById('centerSubjectBox');
+
+function syncCenterEntryTypeUI() {
+  const isEval = centerEntryType.value === 'eval';
+  centerSubjectBox.style.display = isEval ? 'block' : 'none';
+  if (isEval) {
+    const subjects = getAvailableSubjects();
+    const sel = document.getElementById('centerSubjectSelect');
+    sel.innerHTML = '';
+    if (subjects.length === 0) {
+      sel.innerHTML = '<option value="General">General</option>';
+    } else {
+      subjects.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s;
+        opt.textContent = s;
+        sel.appendChild(opt);
+      });
+    }
+  }
+}
+centerEntryType.onchange = syncCenterEntryTypeUI;
+
+function renderAllNotesGroupedByDate() {
+  const container = document.getElementById('allNotesGroupedList');
+  const order = document.getElementById('centerSortOrder').value || 'asc';
+
+  const entriesByDate = [];
+  for (const iso in state.days) {
+    const day = getDay(iso);
+    const evals = day.evaluations || [];
+    const notes = day.notes || [];
+    if (evals.length > 0 || notes.length > 0) {
+      entriesByDate.push({ iso, evals, notes });
+    }
+  }
+
+  entriesByDate.sort((a, b) => order === 'asc' ? a.iso.localeCompare(b.iso) : b.iso.localeCompare(a.iso));
+
+  if (entriesByDate.length === 0) {
+    container.innerHTML = '<div class="inspectorSection"><span class="hint">Aún no hay notas ni evaluaciones registradas en ninguna fecha. Usa el formulario de arriba para agregar la primera.</span></div>';
+    return;
+  }
+
+  container.innerHTML = '';
+  entriesByDate.forEach(({ iso, evals, notes }) => {
+    const groupEl = document.createElement('div');
+    groupEl.className = 'allNotesDateGroup';
+
+    const headerEl = document.createElement('div');
+    headerEl.className = 'allNotesDateHeader';
+    headerEl.innerHTML = `
+      <span>${formatDate(iso)}</span>
+      <button type="button" style="font-size:11px; padding:3px 8px;" onclick="jumpToDayFromCenter('${iso}')">Ir al día</button>
+    `;
+    groupEl.appendChild(headerEl);
+
+    if (evals.length > 0) {
+      const evalBlock = document.createElement('div');
+      evalBlock.className = 'allNotesEntryBlock';
+      evalBlock.innerHTML = `<div class="inspectorSectionTitle" style="color:#d98200;">Evaluaciones / Tareas</div>`;
+      evals.forEach((ev, idx) => {
+        const row = document.createElement('div');
+        row.className = 'evalItemRow ' + (ev.done ? 'done' : '');
+        row.innerHTML = `
+          <input type="checkbox" ${ev.done ? 'checked' : ''} onchange="toggleCenterEvalDone('${iso}', ${idx})">
+          <span><strong>${ev.subject}</strong>: ${ev.title}</span>
+          <button class="delEval" onclick="deleteCenterEval('${iso}', ${idx})">X</button>
+        `;
+        evalBlock.appendChild(row);
+      });
+      groupEl.appendChild(evalBlock);
+    }
+
+    if (notes.length > 0) {
+      const noteBlock = document.createElement('div');
+      noteBlock.className = 'allNotesEntryBlock';
+      noteBlock.innerHTML = `<div class="inspectorSectionTitle" style="color:#a472e8;">Notas libres</div>`;
+      notes.forEach((noteText, idx) => {
+        const row = document.createElement('div');
+        row.className = 'noteItemRow';
+        row.innerHTML = `
+          <span style="font-size:13px;">• ${noteText}</span>
+          <button class="delNote" onclick="deleteCenterNote('${iso}', ${idx})">X</button>
+        `;
+        noteBlock.appendChild(row);
+      });
+      groupEl.appendChild(noteBlock);
+    }
+
+    container.appendChild(groupEl);
+  });
+}
+
+window.toggleCenterEvalDone = function(iso, idx) {
+  const day = getDay(iso);
+  if (day.evaluations[idx]) {
+    day.evaluations[idx].done = !day.evaluations[idx].done;
+    save();
+    renderAllNotesGroupedByDate();
+  }
+};
+
+window.deleteCenterEval = async function(iso, idx) {
+  const day = getDay(iso);
+  const ev = day.evaluations[idx];
+  if (!ev) return;
+  const ok = await showAppConfirm(`¿Eliminar la evaluación "${ev.subject}: ${ev.title}" del ${formatDate(iso)}?`);
+  if (!ok) return;
+  day.evaluations.splice(idx, 1);
+  save();
+  renderAllNotesGroupedByDate();
+  renderCalendar();
+  renderWeek();
+};
+
+window.deleteCenterNote = async function(iso, idx) {
+  const day = getDay(iso);
+  const noteText = day.notes[idx];
+  if (noteText === undefined) return;
+  const ok = await showAppConfirm(`¿Eliminar esta nota del ${formatDate(iso)}?\n\n"${noteText}"`);
+  if (!ok) return;
+  day.notes.splice(idx, 1);
+  save();
+  renderAllNotesGroupedByDate();
+  renderCalendar();
+  renderWeek();
+};
+
+window.jumpToDayFromCenter = function(iso) {
+  allNotesCenterModal.classList.remove('open');
+  switchToDayView(iso, true);
+};
+
+document.getElementById('openAllNotesCenterBtn').onclick = () => {
+  document.getElementById('centerEntryDate').value = currentDate || toISO(new Date());
+  document.getElementById('centerEntryText').value = '';
+  syncCenterEntryTypeUI();
+  renderAllNotesGroupedByDate();
+  allNotesCenterModal.classList.add('open');
+};
+
+document.getElementById('centerSortOrder').onchange = renderAllNotesGroupedByDate;
+
+document.getElementById('centerAddEntryBtn').onclick = async () => {
+  const iso = document.getElementById('centerEntryDate').value;
+  const type = centerEntryType.value;
+  const text = document.getElementById('centerEntryText').value.trim();
+
+  if (!iso) {
+    await showAppAlert('Selecciona una fecha.');
+    return;
+  }
+  if (!text) {
+    await showAppAlert('Escribe el contenido de la nota o evaluación.');
+    return;
+  }
+
+  const day = getDay(iso);
+  if (type === 'eval') {
+    const subject = document.getElementById('centerSubjectSelect').value || 'General';
+    day.evaluations.push({ subject, title: text, done: false });
+  } else {
+    day.notes.push(text);
+  }
+
+  save();
+  document.getElementById('centerEntryText').value = '';
+  renderAllNotesGroupedByDate();
+  renderCalendar();
+  renderWeek();
+};
+
+document.getElementById('closeAllNotesCenterBtn').onclick = () => {
+  allNotesCenterModal.classList.remove('open');
+};
 
 // ==================== PULSACIÓN PROLONGADA (SEMANA Y CALENDARIO) ====================
 const longPressInspectorModal = document.getElementById('longPressInspectorModal');
@@ -1704,21 +2279,28 @@ document.addEventListener('pointercancel', () => {
   clearLongPressTimer();
 });
 
-// ==================== MODO BLOQUEO (SOLO PINTADO/EDICIÓN DE CELDAS) ====================
+// ==================== MODO BLOQUEO / MODO EDICIÓN (DÍA) ====================
 const lockBtn = document.getElementById('lockBtn');
-lockBtn.onclick = () => {
-  isLocked = !isLocked;
+const dayViewEl = document.getElementById('dayView');
+
+function syncDayLockUI() {
+  dayViewEl.classList.toggle('editing-mode', !isLocked);
   if (isLocked) {
-    lockBtn.textContent = '\ud83d\udd12 Bloqueado (Solo ver)';
+    lockBtn.textContent = '\ud83d\udd12 Modo Bloqueo';
     lockBtn.classList.add('lock-active');
-    document.getElementById('editHint').textContent = 'Modo bloqueo activo: no se puede editar ni pintar celdas.';
+    document.getElementById('editHint').textContent = 'Modo bloqueo activo: desliza para cambiar de día o toca para ver.';
     document.getElementById('dayToolsContainer').style.display = 'none';
   } else {
-    lockBtn.textContent = '\ud83d\udd13 Modo Edici\u00f3n';
+    lockBtn.textContent = '\ud83d\udd13 Modo Edición';
     lockBtn.classList.remove('lock-active');
-    document.getElementById('editHint').textContent = 'Selecciona trabajo o materia y arrastra para pintar celdas.';
+    document.getElementById('editHint').textContent = 'Modo Edición activo: arrastra para pintar celdas.';
     document.getElementById('dayToolsContainer').style.display = 'flex';
   }
+}
+
+lockBtn.onclick = () => {
+  isLocked = !isLocked;
+  syncDayLockUI();
 };
 
 // ==================== EXPORTAR IMAGEN ====================
@@ -1749,7 +2331,8 @@ function populateAllWorkFilterSelects() {
 
   document.querySelectorAll('.globalWorkFilter').forEach(select => {
     const currentVal = select.value;
-    select.innerHTML = '<option value="">Mostrar: Todos</option>';
+    const defaultLabel = select.id === 'dayFilterWork' ? 'Mostrar: Trabajos' : 'Mostrar: Todos';
+    select.innerHTML = `<option value="">${defaultLabel}</option>`;
     jobNamesSet.forEach(name => {
       const opt = document.createElement('option');
       opt.value = name;
@@ -1777,18 +2360,24 @@ document.querySelectorAll('.globalWorkFilter').forEach(select => {
 });
 
 // ==================== CALENDARIO ====================
+function renderCalendarDayNames() {
+  const row = document.getElementById('calDayNamesRow');
+  row.innerHTML = '';
+  ['Lun','Mar','Mi\u00e9','Jue','Vie','S\u00e1b','Dom'].forEach(n => {
+    const el = document.createElement('div');
+    el.className = 'calDayName';
+    el.textContent = n;
+    row.appendChild(el);
+  });
+}
+
 function renderCalendar() {
   populateAllWorkFilterSelects();
+  renderCalendarDayNames();
   const grid = document.getElementById('calGrid');
   grid.innerHTML = '';
   const meses = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
   document.getElementById('monthLabel').textContent = `${meses[calMonth]} ${calYear}`;
-
-  ['Lun','Mar','Mi\u00e9','Jue','Vie','S\u00e1b','Dom'].forEach(n => {
-    const el = document.createElement('div');
-    el.className = 'calDayName'; el.textContent = n;
-    grid.appendChild(el);
-  });
 
   const first = new Date(calYear, calMonth, 1);
   let startCol = first.getDay();
@@ -1904,22 +2493,21 @@ function makeCalDay(y, m, d, otherMonth) {
 }
 
 // ==================== GESTOS TÁCTILES (SWIPE) ====================
-let touchStartX = 0;
-let touchEndX = 0;
-const calViewElement = document.getElementById('calendarView');
+const calSwipeArea = document.getElementById('calSwipeArea');
+let calSwipeStartX = 0;
+let calSwipeStartY = 0;
 
-calViewElement.addEventListener('touchstart', e => {
-  touchStartX = e.changedTouches[0].screenX;
+calSwipeArea.addEventListener('touchstart', e => {
+  calSwipeStartX = e.changedTouches[0].screenX;
+  calSwipeStartY = e.changedTouches[0].screenY;
 }, {passive: true});
 
-calViewElement.addEventListener('touchend', e => {
-  touchEndX = e.changedTouches[0].screenX;
-  const swipeThreshold = 50;
-  if (touchEndX < touchStartX - swipeThreshold) {
-    document.getElementById('nextMonth').click();
-  }
-  if (touchEndX > touchStartX + swipeThreshold) {
-    document.getElementById('prevMonth').click();
+calSwipeArea.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].screenX - calSwipeStartX;
+  const dy = e.changedTouches[0].screenY - calSwipeStartY;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+    if (dx < 0) document.getElementById('nextMonth').click();
+    else document.getElementById('prevMonth').click();
   }
 }, {passive: true});
 
@@ -1937,10 +2525,29 @@ weekSwipeZone.addEventListener('touchend', e => {
   if (painting) return;
   const dx = e.changedTouches[0].screenX - weekSwipeStartX;
   const dy = e.changedTouches[0].screenY - weekSwipeStartY;
-  if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+  if (Math.abs(dx) > 75 && Math.abs(dx) > Math.abs(dy) * 2.2) {
     if (!weekStartDate) weekStartDate = getMondayOf(new Date());
     weekStartDate.setDate(weekStartDate.getDate() + (dx < 0 ? 7 : -7));
     renderWeek();
+  }
+}, {passive: true});
+
+const daySwipeZone = document.getElementById('daySwipeZone');
+let daySwipeStartX = 0;
+let daySwipeStartY = 0;
+
+daySwipeZone.addEventListener('touchstart', e => {
+  if (!isLocked || painting) return;
+  daySwipeStartX = e.changedTouches[0].screenX;
+  daySwipeStartY = e.changedTouches[0].screenY;
+}, {passive: true});
+
+daySwipeZone.addEventListener('touchend', e => {
+  if (!isLocked || painting) return;
+  const dx = e.changedTouches[0].screenX - daySwipeStartX;
+  const dy = e.changedTouches[0].screenY - daySwipeStartY;
+  if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+    stepDay(dx < 0 ? 1 : -1);
   }
 }, {passive: true});
 
@@ -2026,24 +2633,38 @@ function getTargetBrushJob() {
   return currentWorkFilter || document.getElementById('dayWorkSelect').value || 'Trabajo';
 }
 
+function renderDayHeaders() {
+  const headRow = document.getElementById('dayColsHeadRow');
+  headRow.innerHTML = '';
+  headRow.appendChild(document.createElement('div'));
+
+  const hT = document.createElement('div');
+  hT.className = 'colHead trabajo';
+  hT.textContent = 'TRABAJO';
+  headRow.appendChild(hT);
+
+  const hE = document.createElement('div');
+  hE.className = 'colHead estudio';
+  hE.textContent = 'ESTUDIO';
+  headRow.appendChild(hE);
+
+  const hR = document.createElement('div');
+  hR.className = 'colHead resultado';
+  hR.textContent = 'RESULTADO';
+  headRow.appendChild(hR);
+}
+
 function renderDay() {
   populateAllWorkFilterSelects();
+  syncDayLockUI();
+  renderDayHeaders();
   if (!currentDate) currentDate = toISO(new Date());
-  document.getElementById('dayTitle').textContent = formatDate(currentDate);
+  document.getElementById('dayTitle').textContent = formatShortDayTitle(currentDate);
   const day = getDay(currentDate);
   document.getElementById('dayPriority').value = day.priority || state.globalPriority;
 
   const cols = document.getElementById('cols');
   cols.innerHTML = '';
-
-  cols.appendChild(document.createElement('div'));
-  const hT = document.createElement('div');
-  hT.className = 'colHead trabajo';
-  hT.textContent = currentWorkFilter ? `TRABAJO (${currentWorkFilter})` : 'TRABAJO (TODOS)';
-  cols.appendChild(hT);
-
-  const hE = document.createElement('div'); hE.className = 'colHead estudio'; hE.textContent = 'ESTUDIO'; cols.appendChild(hE);
-  const hR = document.createElement('div'); hR.className = 'colHead resultado'; hR.textContent = 'RESULTADO'; cols.appendChild(hR);
 
   const prio = effectivePriority(currentDate);
   const blocks = state.blocks || defaultBlocks();
@@ -2330,7 +2951,6 @@ document.getElementById('applyWorkConfirmBtn').onclick = async () => {
 
     if (hasThisJobToday) {
       const targetDay = getDay(iso);
-      // Sobrescribe únicamente las horas previas de este trabajo en el día
       for (const h in targetDay.trabajo) {
         targetDay.trabajo[h] = targetDay.trabajo[h].filter(j => j !== jobName);
         if (targetDay.trabajo[h].length === 0) delete targetDay.trabajo[h];
@@ -2432,15 +3052,23 @@ window.toggleModalEvalDone = function(iso, index) {
   }
 };
 
-window.deleteModalEval = function(iso, index) {
+window.deleteModalEval = async function(iso, index) {
   const day = getDay(iso);
+  const ev = day.evaluations[index];
+  if (!ev) return;
+  const ok = await showAppConfirm(`¿Eliminar la evaluación "${ev.subject}: ${ev.title}"?`);
+  if (!ok) return;
   day.evaluations.splice(index, 1);
   save();
   openDayNotesModalFor(iso);
 };
 
-window.deleteModalNote = function(iso, index) {
+window.deleteModalNote = async function(iso, index) {
   const day = getDay(iso);
+  const noteText = day.notes[index];
+  if (noteText === undefined) return;
+  const ok = await showAppConfirm(`¿Eliminar esta nota?\n\n"${noteText}"`);
+  if (!ok) return;
   day.notes.splice(index, 1);
   save();
   openDayNotesModalFor(iso);
@@ -2488,11 +3116,29 @@ document.getElementById('evalSaveBtn').onclick = async () => {
   openDayNotesModalFor(modalTargetISO);
 };
 
-// ==================== VISTA SEMANAL ====================
+// ==================== VISTA SEMANAL + SCROLL HORIZONTAL SINCRONIZADO ====================
+let isSyncingWeekScroll = false;
+
+function syncWeekHorizontalScroll(sourceEl) {
+  if (isSyncingWeekScroll) return;
+  isSyncingWeekScroll = true;
+  const targetLeft = sourceEl.scrollLeft;
+  document.querySelectorAll('#weekGrid .weekHourScroll, #weekGrid .weekCell').forEach(el => {
+    if (el !== sourceEl && el.scrollLeft !== targetLeft) {
+      el.scrollLeft = targetLeft;
+    }
+  });
+  requestAnimationFrame(() => {
+    isSyncingWeekScroll = false;
+  });
+}
+
 function renderWeek() {
   populateAllWorkFilterSelects();
   if (!weekStartDate) weekStartDate = getMondayOf(new Date());
+  const fixedTop = document.getElementById('weekFixedTop');
   const grid = document.getElementById('weekGrid');
+  fixedTop.innerHTML = '';
   grid.innerHTML = '';
 
   const dias = ['Lunes','Martes','Mi\u00e9rcoles','Jueves','Viernes','S\u00e1bado','Domingo'];
@@ -2514,7 +3160,7 @@ function renderWeek() {
     <span class="weekCornerNum">${weekInfo.weekNum}</span>
     <span class="weekCornerMonth">${weekMonthShort}</span>
   `;
-  grid.appendChild(cornerBox);
+  fixedTop.appendChild(cornerBox);
 
   for (let i = 0; i < 7; i++) {
     const d = new Date(weekStartDate);
@@ -2536,17 +3182,23 @@ function renderWeek() {
       ${evalBadge}
       <button class="btnOpenNotesWeek" onclick="openDayNotesModalFor('${iso}')">Notas/Eval</button>
     `;
-    grid.appendChild(h);
+    fixedTop.appendChild(h);
   }
 
   const blocks = state.blocks || defaultBlocks();
   const prioGlobal = state.globalPriority;
 
   blocks.forEach((blk, idx) => {
+    const hourRangeText = `${formatHour12(blk.ini)} - ${formatHour12(blk.fin)}`;
+    const hs = document.createElement('div');
+    hs.className = 'weekHourScroll';
+    hs.title = hourRangeText;
     const hl = document.createElement('div');
     hl.className = 'weekHourLabel';
-    hl.textContent = `${formatHour12(blk.ini)} - ${formatHour12(blk.fin)}`;
-    grid.appendChild(hl);
+    hl.textContent = hourRangeText;
+    hs.appendChild(hl);
+    hs.addEventListener('scroll', () => syncWeekHorizontalScroll(hs), { passive: true });
+    grid.appendChild(hs);
 
     for (let i = 0; i < 7; i++) {
       const d = new Date(weekStartDate);
@@ -2574,7 +3226,7 @@ function renderWeek() {
           cell.style.backgroundColor = getSubjectColor(e);
           cell.textContent = e;
         }
-        cell.title = 'Trabajo: ' + workLabel + '\nEstudio: ' + e;
+        cell.title = `${hourRangeText}\nTrabajo: ${workLabel}\nEstudio: ${e}`;
       } else if (hasWork) {
         if (visibleJobs.length === 1) {
           cell.style.backgroundColor = getJobColorByName(visibleJobs[0]);
@@ -2582,11 +3234,16 @@ function renderWeek() {
           cell.style.background = `linear-gradient(90deg, ${getJobColorByName(visibleJobs[0])} 50%, ${getJobColorByName(visibleJobs[1])} 50%)`;
         }
         cell.textContent = workLabel;
+        cell.title = `${hourRangeText}\nTrabajo: ${workLabel}`;
       } else if (e) {
         cell.style.backgroundColor = getSubjectColor(e);
         cell.textContent = e;
-        cell.title = e;
+        cell.title = `${hourRangeText}\nEstudio: ${e}`;
+      } else {
+        cell.title = hourRangeText;
       }
+
+      cell.addEventListener('scroll', () => syncWeekHorizontalScroll(cell), { passive: true });
 
       cell.addEventListener('pointerdown', ev => {
         if (ev.pointerType === 'mouse' && ev.button !== 0) return;
@@ -2767,8 +3424,14 @@ document.getElementById('fillTrabajoDay').onclick = () => {
   save(); renderDay(); renderWeek(); renderCalendar();
 };
 
-document.getElementById('clearTrabajo').onclick = () => {
+document.getElementById('clearTrabajo').onclick = async () => {
   if (isLocked) return;
+  const msg = currentWorkFilter
+    ? `¿Limpiar las horas de "${currentWorkFilter}" en este día?`
+    : '¿Limpiar todas las horas de trabajo de este día?';
+  const ok = await showAppConfirm(msg);
+  if (!ok) return;
+
   const day = getDay(currentDate);
   if (currentWorkFilter) {
     for (const h in day.trabajo) {
@@ -2790,12 +3453,18 @@ document.getElementById('fillEstudioDay').onclick = () => {
   save(); renderDay(); renderWeek(); renderCalendar();
 };
 
-document.getElementById('clearEstudio').onclick = () => {
-  if (!isLocked) { getDay(currentDate).estudio = {}; save(); renderDay(); renderWeek(); renderCalendar(); }
+document.getElementById('clearEstudio').onclick = async () => {
+  if (isLocked) return;
+  const ok = await showAppConfirm('¿Limpiar todas las horas de estudio asignadas en este día?');
+  if (!ok) return;
+  getDay(currentDate).estudio = {};
+  save(); renderDay(); renderWeek(); renderCalendar();
 };
 
-document.getElementById('clearDay').onclick = () => {
+document.getElementById('clearDay').onclick = async () => {
   if (isLocked) return;
+  const ok = await showAppConfirm(`¿Borrar todo el contenido (trabajo, estudio, notas y evaluaciones) del ${formatDate(currentDate)}?`);
+  if (!ok) return;
   state.days[currentDate] = { trabajo: {}, estudio: {}, priority: '', evaluations: [], notes: [] };
   save(); renderDay(); renderWeek(); renderCalendar();
 };
@@ -2831,7 +3500,10 @@ function renderPatternsEditor() {
 }
 window.removeDraftPattern = async function(index) {
   const patToDelete = draftPatterns[index];
-  const jobName = patToDelete ? patToDelete.name : null;
+  const jobName = patToDelete ? (patToDelete.name || `Trabajo ${index + 1}`) : `Trabajo ${index + 1}`;
+
+  const ok = await showAppConfirm(`¿Estás seguro de eliminar el trabajo "${jobName}"?\n\nSe quitarán también sus horas pintadas y días marcados.`);
+  if (!ok) return;
 
   draftPatterns.splice(index, 1);
   renderPatternsEditor();
@@ -3087,6 +3759,10 @@ document.getElementById('repSave').onclick = async () => {
   const overwrite = document.getElementById('repOverwrite').checked;
   if (!start || !end) { await showAppAlert('Faltan fechas.'); return; }
   if (start > end) { await showAppAlert('Inicio debe ser anterior a fin.'); return; }
+  if (overwrite) {
+    const ok = await showAppConfirm('¿Sobrescribir el estudio ya existente en los días coincidentes dentro de este rango?');
+    if (!ok) return;
+  }
   const src = getDay(currentDate).estudio;
   const wd = parseISO(currentDate).getDay();
   let d = parseISO(start);
