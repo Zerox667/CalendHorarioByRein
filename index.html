@@ -31,13 +31,14 @@
     --brand-bar-height: 44px;
     --sub-bar-height: 44px;
     --top-stack-height: 88px;
-    --cal-month-bar-height: 40px;
-    --cal-toolbar-height: 42px;
-    --week-nav-bar-height: 40px;
-    --week-toolbar-height: 42px;
-    --day-nav-bar-height: 40px;
-    --day-toolbar-height: 42px;
-    --day-brush-bar-height: 40px;
+    --cal-month-bar-height: 42px;
+    --cal-toolbar-height: 44px;
+    --cal-days-header-height: 30px;
+    --week-nav-bar-height: 42px;
+    --week-toolbar-height: 44px;
+    --day-nav-bar-height: 42px;
+    --day-toolbar-height: 44px;
+    --day-brush-bar-height: 42px;
     --day-head-bar-height: 36px;
     --font-display: 'Outfit', 'Segoe UI', system-ui, sans-serif;
     --font-body: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
@@ -47,7 +48,6 @@
 
   html, body {
     max-width: 100vw;
-    overflow-x: clip;
   }
 
   body {
@@ -76,7 +76,7 @@
     left: 0;
     right: 0;
     height: var(--brand-bar-height);
-    z-index: 62;
+    z-index: 65;
     width: 100%;
     max-width: 100vw;
   }
@@ -118,7 +118,7 @@
     left: 0;
     right: 0;
     height: var(--sub-bar-height);
-    z-index: 61;
+    z-index: 64;
     width: 100%;
     max-width: 100vw;
   }
@@ -174,7 +174,7 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 6px;
     padding: 6px 10px;
-    z-index: 55;
+    z-index: 60;
     touch-action: pan-y;
     user-select: none;
   }
@@ -190,14 +190,12 @@
     padding: 6px 8px;
   }
 
-  /* VISTAS PRINCIPALES */
+  /* VISTAS PRINCIPALES (NO usar overflow-x: clip para no romper position: sticky) */
   .view-section {
     display: none;
-    padding: 8px 15px 15px;
+    padding: 6px 14px 16px;
     flex-grow: 1;
     width: 100%;
-    max-width: 100vw;
-    overflow-x: clip;
   }
   .view-section.active-view { display: block; }
 
@@ -205,7 +203,7 @@
   .calMonthBar {
     position: sticky;
     top: var(--top-stack-height);
-    z-index: 42;
+    z-index: 50;
     background: var(--bg-app);
     display: flex;
     align-items: center;
@@ -214,8 +212,8 @@
     overflow-x: auto;
     overflow-y: hidden;
     scrollbar-width: none;
-    min-height: var(--cal-month-bar-height);
-    padding: 5px 0;
+    height: var(--cal-month-bar-height);
+    padding: 4px 0;
     border-bottom: 1px solid var(--border-color);
   }
   .calMonthBar::-webkit-scrollbar { display: none; }
@@ -227,7 +225,7 @@
   .calScrollToolbar {
     position: sticky;
     top: calc(var(--top-stack-height) + var(--cal-month-bar-height));
-    z-index: 41;
+    z-index: 49;
     background: var(--bg-app);
     display: flex;
     gap: 8px;
@@ -237,8 +235,8 @@
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    min-height: var(--cal-toolbar-height);
-    padding: 6px 0;
+    height: var(--cal-toolbar-height);
+    padding: 4px 0;
     border-bottom: 1px solid var(--border-color);
     width: 100%;
   }
@@ -252,21 +250,23 @@
   .calDayNamesRow {
     position: sticky;
     top: calc(var(--top-stack-height) + var(--cal-month-bar-height) + var(--cal-toolbar-height));
-    z-index: 40;
+    z-index: 48;
     background: var(--bg-app);
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 5px;
     width: 100%;
-    padding: 5px 0;
+    height: var(--cal-days-header-height);
+    align-items: center;
+    padding: 3px 0;
     border-bottom: 2px solid var(--border-color);
-    margin-bottom: 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
   }
   .calSwipeArea {
     width: 100%;
-    max-width: 100%;
-    overflow-x: clip;
     touch-action: pan-y;
+    position: relative;
+    z-index: 1;
   }
   .calGrid {
     display: grid;
@@ -278,7 +278,7 @@
     text-align: center;
     font-weight: bold;
     color: var(--text-muted);
-    padding: 3px 2px;
+    padding: 2px;
     font-size: 12px;
     min-width: 0;
   }
@@ -319,7 +319,7 @@
   .dayNavBar {
     position: sticky;
     top: var(--top-stack-height);
-    z-index: 44;
+    z-index: 50;
     background: var(--bg-app);
     display: flex;
     align-items: center;
@@ -329,8 +329,8 @@
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    min-height: var(--day-nav-bar-height);
-    padding: 5px 0;
+    height: var(--day-nav-bar-height);
+    padding: 4px 0;
     border-bottom: 1px solid var(--border-color);
     width: 100%;
   }
@@ -349,7 +349,7 @@
   .dayScrollToolbar {
     position: sticky;
     top: calc(var(--top-stack-height) + var(--day-nav-bar-height));
-    z-index: 43;
+    z-index: 49;
     background: var(--bg-app);
     display: flex;
     gap: 8px;
@@ -359,8 +359,8 @@
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    min-height: var(--day-toolbar-height);
-    padding: 6px 0;
+    height: var(--day-toolbar-height);
+    padding: 4px 0;
     border-bottom: 1px solid var(--border-color);
     width: 100%;
   }
@@ -396,18 +396,18 @@
   .dayWorkBrushBar {
     position: sticky;
     top: calc(var(--top-stack-height) + var(--day-nav-bar-height) + var(--day-toolbar-height));
-    z-index: 42;
-    min-height: var(--day-brush-bar-height);
-    padding: 5px 0;
+    z-index: 48;
+    height: var(--day-brush-bar-height);
+    padding: 4px 0;
     border-bottom: 1px solid var(--border-color);
   }
 
   .dayStudyBrushBar {
     position: sticky;
     top: calc(var(--top-stack-height) + var(--day-nav-bar-height) + var(--day-toolbar-height) + var(--day-brush-bar-height));
-    z-index: 41;
-    min-height: var(--day-brush-bar-height);
-    padding: 5px 0;
+    z-index: 47;
+    height: var(--day-brush-bar-height);
+    padding: 4px 0;
     border-bottom: 1px solid var(--border-color);
   }
 
@@ -417,7 +417,7 @@
     border-left: 4px solid #d98200;
     border-radius: 6px;
     padding: 8px 10px;
-    margin: 6px 0 8px;
+    margin: 6px 0 6px;
     font-size: 12px;
     display: flex;
     flex-direction: column;
@@ -450,16 +450,16 @@
   .dayColsHeadRow {
     position: sticky;
     top: calc(var(--top-stack-height) + var(--day-nav-bar-height) + var(--day-toolbar-height));
-    z-index: 40;
+    z-index: 46;
     background: var(--bg-app);
     display: grid;
     grid-template-columns: 98px minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.25fr);
     gap: 4px;
     width: 100%;
     min-width: 400px;
-    padding: 5px 0 6px;
+    padding: 4px 0 5px;
     border-bottom: 2px solid var(--border-color);
-    margin-bottom: 4px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
   }
 
   #dayView.editing-mode .dayColsHeadRow {
@@ -468,14 +468,13 @@
 
   .daySwipeZone {
     width: 100%;
-    max-width: 100%;
-    overflow-x: clip;
     touch-action: pan-y;
+    position: relative;
+    z-index: 1;
   }
 
   .dayGridWrapper {
     width: 100%;
-    max-width: 100%;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -488,6 +487,7 @@
     column-gap: 4px;
     width: 100%;
     min-width: 400px;
+    margin-top: 4px;
   }
   .colHead {
     text-align: center;
@@ -623,7 +623,7 @@
   .weekNavBar {
     position: sticky;
     top: var(--top-stack-height);
-    z-index: 42;
+    z-index: 50;
     background: var(--bg-app);
     display: flex;
     align-items: center;
@@ -633,8 +633,8 @@
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    min-height: var(--week-nav-bar-height);
-    padding: 5px 0;
+    height: var(--week-nav-bar-height);
+    padding: 4px 0;
     border-bottom: 1px solid var(--border-color);
     width: 100%;
   }
@@ -647,7 +647,7 @@
   .weekScrollToolbar {
     position: sticky;
     top: calc(var(--top-stack-height) + var(--week-nav-bar-height));
-    z-index: 41;
+    z-index: 49;
     background: var(--bg-app);
     display: flex;
     gap: 8px;
@@ -657,8 +657,8 @@
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    min-height: var(--week-toolbar-height);
-    padding: 6px 0;
+    height: var(--week-toolbar-height);
+    padding: 4px 0;
     border-bottom: 1px solid var(--border-color);
     width: 100%;
   }
@@ -672,21 +672,21 @@
   .weekFixedTop {
     position: sticky;
     top: calc(var(--top-stack-height) + var(--week-nav-bar-height) + var(--week-toolbar-height));
-    z-index: 40;
+    z-index: 48;
     background: var(--bg-app);
     display: grid;
     grid-template-columns: 78px repeat(7, minmax(0, 1fr));
     gap: 3px;
     width: 100%;
-    padding: 5px 0 6px;
+    padding: 4px 0 5px;
     border-bottom: 2px solid var(--border-color);
-    margin-bottom: 4px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
   }
   .weekSwipeZone {
     width: 100%;
-    max-width: 100%;
-    overflow-x: clip;
     touch-action: pan-y;
+    position: relative;
+    z-index: 1;
   }
   .weekGrid {
     display: grid;
@@ -694,6 +694,7 @@
     row-gap: 3px;
     column-gap: 3px;
     width: 100%;
+    margin-top: 4px;
   }
   .weekCornerBox {
     background: var(--bg-surface);
@@ -925,6 +926,30 @@
   .modalBox .row { display: flex; gap: 8px; margin-top: 15px; flex-wrap: wrap; }
   .hint { font-size: 12px; color: var(--text-muted); }
 
+  .multiSelectCheckItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    margin-top: 6px;
+    border-radius: 6px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .multiSelectCheckItem input[type=checkbox] {
+    width: auto;
+    margin: 0;
+    cursor: pointer;
+  }
+  .multiSelectColorDot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
   .applyScopeOption {
     display: flex;
     align-items: center;
@@ -1051,20 +1076,21 @@
       --brand-bar-height: 40px;
       --sub-bar-height: 40px;
       --top-stack-height: 80px;
-      --cal-month-bar-height: 36px;
-      --cal-toolbar-height: 38px;
-      --week-nav-bar-height: 36px;
-      --week-toolbar-height: 38px;
-      --day-nav-bar-height: 36px;
-      --day-toolbar-height: 38px;
-      --day-brush-bar-height: 36px;
+      --cal-month-bar-height: 38px;
+      --cal-toolbar-height: 40px;
+      --cal-days-header-height: 28px;
+      --week-nav-bar-height: 38px;
+      --week-toolbar-height: 40px;
+      --day-nav-bar-height: 38px;
+      --day-toolbar-height: 40px;
+      --day-brush-bar-height: 38px;
       --day-head-bar-height: 34px;
     }
     header { padding: 4px 12px; }
     header h1 { font-size: 16px; }
     .topActionBar { padding: 4px 10px; }
     button, select, input { font-size: 11px; padding: 4px 6px; }
-    .view-section { padding: 6px 10px 12px; }
+    .view-section { padding: 6px 10px 14px; }
     .calDay { min-height: 60px; padding: 3px; font-size: 9px; }
     .calDay .dayNum { font-size: 11px; }
     .dayNavBar h2 { font-size: 13px; }
@@ -1076,37 +1102,39 @@
     .themeSwatches { grid-template-columns: 1fr; }
   }
 
-  /* MODO HORIZONTAL (TELÉFONO DE LADO): SOLO LECTURA LIMPIA + BARRA INFERIOR */
+  /* MODO HORIZONTAL (TELÉFONO DE LADO): ENCABEZADOS FIJOS AL BAJAR + LECTURA LIMPIA */
   @media (orientation: landscape) and (max-height: 560px) {
     :root {
-      --brand-bar-height: 32px;
+      --brand-bar-height: 30px;
       --sub-bar-height: 0px;
-      --top-stack-height: 32px;
-      --cal-month-bar-height: 32px;
+      --top-stack-height: 30px;
+      --cal-month-bar-height: 30px;
       --cal-toolbar-height: 0px;
-      --week-nav-bar-height: 32px;
+      --cal-days-header-height: 24px;
+      --week-nav-bar-height: 30px;
       --week-toolbar-height: 0px;
-      --day-nav-bar-height: 32px;
+      --day-nav-bar-height: 30px;
       --day-toolbar-height: 0px;
       --day-brush-bar-height: 0px;
-      --day-head-bar-height: 28px;
+      --day-head-bar-height: 26px;
     }
     body {
+      display: block;
       padding-top: var(--top-stack-height);
-      padding-bottom: 44px;
+      padding-bottom: 42px;
     }
     header {
       padding: 2px 10px;
     }
     header h1 {
-      font-size: 14px;
+      font-size: 13px;
     }
     .topActionBar {
       display: none !important;
     }
     .bottomNavBar {
       display: grid !important;
-      height: 38px;
+      height: 36px;
       padding: 3px 8px;
     }
     .bottomNavBar .nav-mode-btn {
@@ -1114,20 +1142,37 @@
       padding: 2px 6px;
     }
     .view-section {
-      padding: 4px 8px 10px;
+      padding: 0 8px 10px;
     }
     .view-section > .hint {
       display: none !important;
     }
 
-    /* Calendario en horizontal: solo barra de mes + nombres de días + cuadrícula */
+    /* Calendario en horizontal: barra de mes + días fijos con position: fixed para que nunca se rueden */
     .calScrollToolbar {
       display: none !important;
     }
-    .calDayNamesRow {
+    #calendarView.active-view {
+      padding-top: calc(var(--cal-month-bar-height) + var(--cal-days-header-height) + 4px);
+    }
+    #calendarView.active-view .calMonthBar {
+      position: fixed;
       top: var(--top-stack-height);
-      padding: 2px 0;
-      margin-bottom: 3px;
+      left: 0;
+      right: 0;
+      width: 100%;
+      padding: 2px 8px;
+      z-index: 52;
+    }
+    #calendarView.active-view .calDayNamesRow {
+      position: fixed;
+      top: calc(var(--top-stack-height) + var(--cal-month-bar-height));
+      left: 0;
+      right: 0;
+      width: 100%;
+      padding: 2px 8px;
+      gap: 4px;
+      z-index: 51;
     }
     .calDay {
       min-height: 46px;
@@ -1144,19 +1189,35 @@
       padding: 0 2px;
     }
 
-    /* Semana en horizontal: solo barra de semana + encabezados limpios + cuadrícula de horas */
+    /* Semana en horizontal: barra de semana + encabezados de días fijos con position: fixed */
     .weekScrollToolbar {
       display: none !important;
     }
-    .weekFixedTop {
+    #weekView.active-view {
+      padding-top: calc(var(--week-nav-bar-height) + 46px);
+    }
+    #weekView.active-view .weekNavBar {
+      position: fixed;
       top: var(--top-stack-height);
-      grid-template-columns: 64px repeat(7, minmax(0, 1fr));
+      left: 0;
+      right: 0;
+      width: 100%;
+      padding: 2px 8px;
+      z-index: 52;
+    }
+    #weekView.active-view .weekFixedTop {
+      position: fixed;
+      top: calc(var(--top-stack-height) + var(--week-nav-bar-height));
+      left: 0;
+      right: 0;
+      width: 100%;
+      grid-template-columns: 62px repeat(7, minmax(0, 1fr));
       gap: 2px;
-      padding: 2px 0 3px;
-      margin-bottom: 2px;
+      padding: 2px 8px 3px;
+      z-index: 51;
     }
     .weekGrid {
-      grid-template-columns: 64px repeat(7, minmax(0, 1fr));
+      grid-template-columns: 62px repeat(7, minmax(0, 1fr));
       gap: 2px;
       row-gap: 2px;
     }
@@ -1178,7 +1239,7 @@
       padding: 0 3px;
     }
 
-    /* Día en horizontal: solo navegación del día + columnas de lectura (sin edición ni notas extra) */
+    /* Día en horizontal: barra del día + encabezados de columnas fijos con position: fixed */
     .dayScrollToolbar,
     .dayWorkBrushBar,
     .dayStudyBrushBar,
@@ -1186,16 +1247,32 @@
     .dayTools {
       display: none !important;
     }
-    .dayColsHeadRow {
+    #dayView.active-view {
+      padding-top: calc(var(--day-nav-bar-height) + 32px);
+    }
+    #dayView.active-view .dayNavBar {
+      position: fixed;
+      top: var(--top-stack-height);
+      left: 0;
+      right: 0;
+      width: 100%;
+      padding: 2px 8px;
+      z-index: 52;
+    }
+    #dayView.active-view .dayColsHeadRow {
+      position: fixed;
       top: calc(var(--top-stack-height) + var(--day-nav-bar-height));
-      grid-template-columns: 88px minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.25fr);
+      left: 0;
+      right: 0;
+      width: 100%;
+      min-width: 0;
+      grid-template-columns: 84px minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.25fr);
       gap: 2px;
-      min-width: 365px;
-      padding: 2px 0 3px;
-      margin-bottom: 2px;
+      padding: 2px 8px 3px;
+      z-index: 51;
     }
     .cols {
-      grid-template-columns: 88px minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.25fr);
+      grid-template-columns: 84px minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.25fr);
       gap: 2px;
       row-gap: 2px;
       min-width: 365px;
@@ -1244,7 +1321,7 @@
   </div>
 
   <div class="calScrollToolbar" id="calScrollToolbar">
-    <select id="calFilterWork" class="globalWorkFilter" title="Filtrar trabajo / usuario">
+    <select id="calFilterWork" class="globalWorkFilter" title="Mostrar trabajos">
       <option value="">Mostrar: Todos</option>
     </select>
     <button id="openPattern" style="background:#4a2a6a; border-color:#7a4abf; color:#fff;">Configurar Patrones (Trabajo)</button>
@@ -1336,6 +1413,23 @@
   <button id="navWeek" class="nav-mode-btn">Semana</button>
   <button id="navDay" class="nav-mode-btn">D&iacute;a</button>
 </nav>
+
+<!-- Modal Selección Múltiple de Trabajos ("Mostrar") -->
+<div id="multiWorkFilterModal" class="modal">
+  <div class="modalBox" style="max-width: 420px;">
+    <h3>Mostrar trabajos seleccionados</h3>
+    <p class="hint">Marca solo los trabajos tuyos o de familiares que quieres ver. Se guardará automáticamente al salir.</p>
+    <div style="display:flex; gap:8px; margin-bottom:8px;">
+      <button type="button" id="multiSelectAllBtn" style="flex:1; font-size:12px;">Marcar todos</button>
+      <button type="button" id="multiClearAllBtn" style="flex:1; font-size:12px;">Desmarcar todos</button>
+    </div>
+    <div id="multiWorkCheckboxesList"></div>
+    <div class="row" style="margin-top:16px;">
+      <button type="button" id="multiWorkSaveBtn" style="flex:1; background:#4a7c59; border-color:#6abf7a; color:#fff; font-weight:bold;">Aplicar selección</button>
+      <button type="button" id="multiWorkCancelBtn">Cancelar</button>
+    </div>
+  </div>
+</div>
 
 <!-- Modal Centro General de Notas y Evaluaciones Ordenado por Fecha -->
 <div id="allNotesCenterModal" class="modal">
@@ -1712,7 +1806,8 @@ let state = {
   manualDays: {},
   blocks: [],
   days: {},
-  appearance: Object.assign({}, DARK_THEME_DEFAULTS)
+  appearance: Object.assign({}, DARK_THEME_DEFAULTS),
+  displayFilter: { mode: 'all', singleJob: '', selectedJobs: [] }
 };
 let currentDate = '';
 let modalTargetISO = '';
@@ -1722,7 +1817,6 @@ let calYear, calMonth;
 let manYear, manMonth;
 let weekStartDate = null;
 let isLocked = true;
-let currentWorkFilter = '';
 
 const DEFAULT_JOB_COLORS = [
   '#e65c5c', '#5ce6a1', '#e6c25c', '#5cc2e6', '#d95ce6',
@@ -1821,6 +1915,174 @@ function defaultBlocks() {
   }
   return arr;
 }
+
+// ==================== FILTRO DE TRABAJOS ("MOSTRAR") CON PERSISTENCIA ====================
+function getAllKnownJobNames() {
+  const names = new Set();
+  if (state.patterns) {
+    state.patterns.forEach(p => { if (p.name) names.add(p.name); });
+  }
+  if (state.manualDays) {
+    for (const iso in state.manualDays) {
+      (state.manualDays[iso] || []).forEach(n => { if (n) names.add(n); });
+    }
+  }
+  for (const iso in state.days) {
+    const tr = state.days[iso] && state.days[iso].trabajo;
+    if (tr) {
+      Object.values(tr).forEach(arr => {
+        if (Array.isArray(arr)) arr.forEach(n => { if (n) names.add(n); });
+      });
+    }
+  }
+  return Array.from(names);
+}
+
+function normalizeDisplayFilter() {
+  if (!state.displayFilter || typeof state.displayFilter !== 'object') {
+    state.displayFilter = { mode: 'all', singleJob: '', selectedJobs: [] };
+  }
+  const df = state.displayFilter;
+  if (df.mode !== 'all' && df.mode !== 'single' && df.mode !== 'multi') {
+    df.mode = 'all';
+  }
+  if (typeof df.singleJob !== 'string') df.singleJob = '';
+  if (!Array.isArray(df.selectedJobs)) df.selectedJobs = [];
+}
+
+function isJobVisible(jobName) {
+  if (!jobName) return false;
+  normalizeDisplayFilter();
+  const df = state.displayFilter;
+  if (df.mode === 'single') {
+    return !df.singleJob || jobName === df.singleJob;
+  }
+  if (df.mode === 'multi') {
+    return df.selectedJobs.includes(jobName);
+  }
+  return true;
+}
+
+function filterJobsArray(jobsArr) {
+  if (!Array.isArray(jobsArr) || jobsArr.length === 0) return [];
+  return jobsArr.filter(isJobVisible);
+}
+
+function getFilterSelectValue() {
+  normalizeDisplayFilter();
+  const df = state.displayFilter;
+  if (df.mode === 'multi') return '__MULTI__';
+  if (df.mode === 'single' && df.singleJob) return df.singleJob;
+  return '__ALL__';
+}
+
+function populateAllWorkFilterSelects() {
+  normalizeDisplayFilter();
+  const jobNames = getAllKnownJobNames();
+  const df = state.displayFilter;
+  const selectVal = getFilterSelectValue();
+  const multiLabel = df.mode === 'multi'
+    ? (df.selectedJobs.length > 0 ? `Selección (${df.selectedJobs.length})` : 'Selección (0)')
+    : 'Elegir varios...';
+
+  document.querySelectorAll('.globalWorkFilter').forEach(select => {
+    const defaultLabel = select.id === 'dayFilterWork' ? 'Mostrar: Trabajos' : 'Mostrar: Todos';
+    select.innerHTML = `<option value="__ALL__">${defaultLabel}</option><option value="__MULTI__">☑ ${multiLabel}</option>`;
+    jobNames.forEach(name => {
+      const opt = document.createElement('option');
+      opt.value = name;
+      opt.textContent = name;
+      select.appendChild(opt);
+    });
+    const hasOption = Array.from(select.options).some(o => o.value === selectVal);
+    select.value = hasOption ? selectVal : '__ALL__';
+  });
+}
+
+const multiWorkFilterModal = document.getElementById('multiWorkFilterModal');
+
+function openMultiWorkFilterModal() {
+  normalizeDisplayFilter();
+  const listEl = document.getElementById('multiWorkCheckboxesList');
+  listEl.innerHTML = '';
+  const allJobs = getAllKnownJobNames();
+  const currentSet = new Set(
+    state.displayFilter.mode === 'multi'
+      ? state.displayFilter.selectedJobs
+      : (state.displayFilter.mode === 'single' && state.displayFilter.singleJob ? [state.displayFilter.singleJob] : allJobs)
+  );
+
+  if (allJobs.length === 0) {
+    listEl.innerHTML = '<div class="hint">Aún no hay trabajos creados. Configúralos en "Configurar Patrones (Trabajo)".</div>';
+  } else {
+    allJobs.forEach(jobName => {
+      const lbl = document.createElement('label');
+      lbl.className = 'multiSelectCheckItem';
+      const checked = currentSet.has(jobName) ? 'checked' : '';
+      lbl.innerHTML = `
+        <input type="checkbox" class="multiJobCb" value="${jobName}" ${checked}>
+        <span class="multiSelectColorDot" style="background:${getJobColorByName(jobName)}"></span>
+        <span>${jobName}</span>
+      `;
+      listEl.appendChild(lbl);
+    });
+  }
+
+  multiWorkFilterModal.classList.add('open');
+}
+
+document.getElementById('multiSelectAllBtn').onclick = () => {
+  document.querySelectorAll('.multiJobCb').forEach(cb => { cb.checked = true; });
+};
+
+document.getElementById('multiClearAllBtn').onclick = () => {
+  document.querySelectorAll('.multiJobCb').forEach(cb => { cb.checked = false; });
+};
+
+document.getElementById('multiWorkCancelBtn').onclick = () => {
+  populateAllWorkFilterSelects();
+  multiWorkFilterModal.classList.remove('open');
+};
+
+document.getElementById('multiWorkSaveBtn').onclick = () => {
+  const checkedJobs = Array.from(document.querySelectorAll('.multiJobCb'))
+    .filter(cb => cb.checked)
+    .map(cb => cb.value);
+
+  state.displayFilter = {
+    mode: 'multi',
+    singleJob: '',
+    selectedJobs: checkedJobs
+  };
+  save();
+  multiWorkFilterModal.classList.remove('open');
+  populateAllWorkFilterSelects();
+  renderCalendar();
+  renderWeek();
+  renderDay();
+};
+
+document.querySelectorAll('.globalWorkFilter').forEach(select => {
+  select.onchange = (e) => {
+    const val = e.target.value;
+    if (val === '__MULTI__') {
+      openMultiWorkFilterModal();
+      return;
+    }
+    if (val === '__ALL__') {
+      state.displayFilter = { mode: 'all', singleJob: '', selectedJobs: [] };
+    } else {
+      state.displayFilter = { mode: 'single', singleJob: val, selectedJobs: [] };
+      const brushSelect = document.getElementById('dayWorkSelect');
+      if (brushSelect) brushSelect.value = val;
+    }
+    save();
+    populateAllWorkFilterSelects();
+    renderCalendar();
+    renderWeek();
+    renderDay();
+  };
+});
 
 // ==================== APARIENCIA Y TEMAS ====================
 function getEffectiveAppearance() {
@@ -1977,6 +2239,7 @@ function load() {
     if (!state.manualDays) state.manualDays = {};
     if (!state.blocks || state.blocks.length === 0) state.blocks = defaultBlocks();
     if (!state.appearance) state.appearance = Object.assign({}, DARK_THEME_DEFAULTS);
+    normalizeDisplayFilter();
 
     for (const iso in state.days) {
       normalizeDayWorkData(state.days[iso]);
@@ -1988,6 +2251,7 @@ function load() {
     state.jobHourTemplates = {};
     state.manualDays = {};
     state.appearance = Object.assign({}, DARK_THEME_DEFAULTS);
+    state.displayFilter = { mode: 'all', singleJob: '', selectedJobs: [] };
     console.warn('No se pudo cargar', e);
   }
   applyAppearanceToDOM(getEffectiveAppearance());
@@ -2454,7 +2718,7 @@ function openWeekHourInspector(iso, blockIdx) {
   document.getElementById('inspectorSubtitle').textContent = formatDate(iso);
 
   const allJobs = day.trabajo[blockIdx] || [];
-  const visibleJobs = currentWorkFilter ? allJobs.filter(j => j === currentWorkFilter) : allJobs;
+  const visibleJobs = filterJobsArray(allJobs);
   const studySub = day.estudio[blockIdx] || '';
 
   let html = '';
@@ -2464,8 +2728,8 @@ function openWeekHourInspector(iso, blockIdx) {
     html += visibleJobs.map(j =>
       `<span class="inspectorBadge" style="background:${getJobColorByName(j)}">${j}</span>`
     ).join('');
-  } else if (currentWorkFilter && allJobs.length > 0) {
-    html += `<span class="hint">Hay otro trabajo en esta hora, pero el filtro está en "${currentWorkFilter}".</span>`;
+  } else if (allJobs.length > 0) {
+    html += `<span class="hint">Hay trabajos en esta hora ocultos por el filtro actual de "Mostrar".</span>`;
   } else {
     html += `<span class="hint">Sin trabajo asignado en este bloque.</span>`;
   }
@@ -2519,9 +2783,7 @@ function openCalendarDayInspector(iso) {
       }
     });
   });
-  if (currentWorkFilter) {
-    activeWorks = activeWorks.filter(w => w.name === currentWorkFilter);
-  }
+  activeWorks = activeWorks.filter(w => isJobVisible(w.name));
 
   const studySubjects = Array.from(new Set(Object.values(day.estudio || {}).filter(Boolean)));
 
@@ -2533,7 +2795,7 @@ function openCalendarDayInspector(iso) {
       `<span class="inspectorBadge" style="background:${w.color}">${w.name}</span>`
     ).join('');
   } else {
-    html += `<span class="hint">Sin trabajos programados ni marcados.</span>`;
+    html += `<span class="hint">Sin trabajos visibles para este día.</span>`;
   }
   html += `</div>`;
 
@@ -2650,48 +2912,6 @@ function exportToImage(elementId, filename) {
 document.getElementById('exportCalImg').onclick = () => exportToImage('calendarView', 'calendario_horario');
 document.getElementById('exportWeekImg').onclick = () => exportToImage('weekView', 'semana_horario');
 
-// ==================== SINCRONIZACIÓN DE FILTROS DE TRABAJO ====================
-function populateAllWorkFilterSelects() {
-  const jobNamesSet = new Set();
-  if (state.patterns) {
-    state.patterns.forEach(p => { if (p.name) jobNamesSet.add(p.name); });
-  }
-  if (state.manualDays) {
-    for (const iso in state.manualDays) {
-      state.manualDays[iso].forEach(name => jobNamesSet.add(name));
-    }
-  }
-
-  document.querySelectorAll('.globalWorkFilter').forEach(select => {
-    const currentVal = select.value;
-    const defaultLabel = select.id === 'dayFilterWork' ? 'Mostrar: Trabajos' : 'Mostrar: Todos';
-    select.innerHTML = `<option value="">${defaultLabel}</option>`;
-    jobNamesSet.forEach(name => {
-      const opt = document.createElement('option');
-      opt.value = name;
-      opt.textContent = name;
-      select.appendChild(opt);
-    });
-    select.value = currentVal;
-  });
-}
-
-document.querySelectorAll('.globalWorkFilter').forEach(select => {
-  select.onchange = (e) => {
-    currentWorkFilter = e.target.value;
-    document.querySelectorAll('.globalWorkFilter').forEach(s => s.value = currentWorkFilter);
-
-    if (currentWorkFilter) {
-      const brushSelect = document.getElementById('dayWorkSelect');
-      if (brushSelect) brushSelect.value = currentWorkFilter;
-    }
-
-    renderCalendar();
-    renderWeek();
-    renderDay();
-  };
-});
-
 // ==================== CALENDARIO ====================
 function renderCalendarDayNames() {
   const row = document.getElementById('calDayNamesRow');
@@ -2747,9 +2967,7 @@ function makeCalDay(y, m, d, otherMonth) {
     });
   }
 
-  if (currentWorkFilter) {
-    activeWorks = activeWorks.filter(w => w.name === currentWorkFilter);
-  }
+  activeWorks = activeWorks.filter(w => isJobVisible(w.name));
 
   if (activeWorks.length > 0) {
     el.classList.add('workday');
@@ -2870,7 +3088,6 @@ let daySwipeStartX = 0;
 let daySwipeStartY = 0;
 
 daySwipeZone.addEventListener('touchstart', e => {
-  if (!canEditDayNow() === false ? false : false) {}
   if (painting) return;
   daySwipeStartX = e.changedTouches[0].screenX;
   daySwipeStartY = e.changedTouches[0].screenY;
@@ -2930,8 +3147,9 @@ function populateDaySelects() {
       opt.textContent = n;
       workSelect.appendChild(opt);
     });
-    if (currentWorkFilter && names.includes(currentWorkFilter)) {
-      workSelect.value = currentWorkFilter;
+    const df = state.displayFilter;
+    if (df && df.mode === 'single' && df.singleJob && names.includes(df.singleJob)) {
+      workSelect.value = df.singleJob;
     } else if (currentVal && names.includes(currentVal)) {
       workSelect.value = currentVal;
     } else {
@@ -2964,7 +3182,7 @@ function populateDaySelects() {
 }
 
 function getTargetBrushJob() {
-  return currentWorkFilter || document.getElementById('dayWorkSelect').value || 'Trabajo';
+  return document.getElementById('dayWorkSelect').value || 'Trabajo';
 }
 
 function renderDayAgendaBanner(day) {
@@ -3061,9 +3279,7 @@ function renderDay() {
     cols.appendChild(hl);
 
     const allJobsInBlock = day.trabajo[idx] || [];
-    const visibleJobs = currentWorkFilter
-      ? allJobsInBlock.filter(j => j === currentWorkFilter)
-      : allJobsInBlock;
+    const visibleJobs = filterJobsArray(allJobsInBlock);
 
     const ct = document.createElement('div');
     ct.className = 'cell'; ct.dataset.col = 'trabajo'; ct.dataset.h = idx;
@@ -3584,7 +3800,7 @@ function renderWeek() {
       if (day) normalizeDayWorkData(day);
 
       const allJobs = (day && day.trabajo && day.trabajo[idx]) ? day.trabajo[idx] : [];
-      const visibleJobs = currentWorkFilter ? allJobs.filter(j => j === currentWorkFilter) : allJobs;
+      const visibleJobs = filterJobsArray(allJobs);
       const e = (day && day.estudio) ? day.estudio[idx] : null;
 
       const cell = document.createElement('div');
@@ -3802,20 +4018,14 @@ document.getElementById('fillTrabajoDay').onclick = () => {
 
 document.getElementById('clearTrabajo').onclick = async () => {
   if (!canEditDayNow()) return;
-  const msg = currentWorkFilter
-    ? `¿Limpiar las horas de "${currentWorkFilter}" en este día?`
-    : '¿Limpiar todas las horas de trabajo de este día?';
-  const ok = await showAppConfirm(msg);
+  const targetJob = getTargetBrushJob();
+  const ok = await showAppConfirm(`¿Limpiar las horas de "${targetJob}" en este día?`);
   if (!ok) return;
 
   const day = getDay(currentDate);
-  if (currentWorkFilter) {
-    for (const h in day.trabajo) {
-      day.trabajo[h] = day.trabajo[h].filter(j => j !== currentWorkFilter);
-      if (day.trabajo[h].length === 0) delete day.trabajo[h];
-    }
-  } else {
-    day.trabajo = {};
+  for (const h in day.trabajo) {
+    day.trabajo[h] = day.trabajo[h].filter(j => j !== targetJob);
+    if (day.trabajo[h].length === 0) delete day.trabajo[h];
   }
   save(); renderDay(); renderWeek(); renderCalendar();
 };
@@ -3908,6 +4118,12 @@ window.removeDraftPattern = async function(index) {
       }
     }
 
+    normalizeDisplayFilter();
+    state.displayFilter.selectedJobs = state.displayFilter.selectedJobs.filter(j => j !== jobName);
+    if (state.displayFilter.mode === 'single' && state.displayFilter.singleJob === jobName) {
+      state.displayFilter = { mode: 'all', singleJob: '', selectedJobs: [] };
+    }
+
     save();
   }
 };
@@ -3980,6 +4196,12 @@ document.getElementById('patSave').onclick = async () => {
       for (const iso in state.manualDays) {
         state.manualDays[iso] = state.manualDays[iso].map(jobName => nameChanges[jobName] || jobName);
       }
+    }
+
+    normalizeDisplayFilter();
+    state.displayFilter.selectedJobs = state.displayFilter.selectedJobs.map(j => nameChanges[j] || j);
+    if (state.displayFilter.singleJob && nameChanges[state.displayFilter.singleJob]) {
+      state.displayFilter.singleJob = nameChanges[state.displayFilter.singleJob];
     }
   }
 
@@ -4225,6 +4447,7 @@ document.getElementById('importFile').onchange = e => {
         state = Object.assign(state, JSON.parse(ev.target.result));
         if (!state.blocks || state.blocks.length === 0) state.blocks = defaultBlocks();
         if (!state.appearance) state.appearance = Object.assign({}, DARK_THEME_DEFAULTS);
+        normalizeDisplayFilter();
         for (const iso in state.days) normalizeDayWorkData(state.days[iso]);
         save();
         applyAppearanceToDOM(getEffectiveAppearance());
