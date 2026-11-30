@@ -201,7 +201,7 @@
   }
   .view-section.active-view { display: block; }
 
-  /* VISTA CALENDARIO: DOS BARRAS FIJAS + DÍAS FIJOS */
+  /* VISTA CALENDARIO */
   .calMonthBar {
     position: sticky;
     top: var(--top-stack-height);
@@ -315,7 +315,7 @@
   .calDay .mini.eval { color: #ffcc66; font-weight: bold; background: #443b22; }
   .calDay .mini.note { color: #e2b8ff; font-style: italic; background: #332244; }
 
-  /* VISTA DÍA: BARRAS FIJAS DESLIZABLES + ENCABEZADO FIJO */
+  /* VISTA DÍA */
   .dayNavBar {
     position: sticky;
     top: var(--top-stack-height);
@@ -411,16 +411,52 @@
     border-bottom: 1px solid var(--border-color);
   }
 
+  .dayAgendaBanner {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid #d98200;
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin: 6px 0 8px;
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .dayAgendaBannerRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .dayAgendaTagEval {
+    background: rgba(217, 130, 0, 0.2);
+    border: 1px solid #d98200;
+    color: #ffcc66;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .dayAgendaTagNote {
+    background: rgba(164, 114, 232, 0.2);
+    border: 1px solid #a472e8;
+    color: #e2b8ff;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 11px;
+  }
+
   .dayColsHeadRow {
     position: sticky;
     top: calc(var(--top-stack-height) + var(--day-nav-bar-height) + var(--day-toolbar-height));
     z-index: 40;
     background: var(--bg-app);
     display: grid;
-    grid-template-columns: 112px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: 98px minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.25fr);
     gap: 4px;
     width: 100%;
-    min-width: 380px;
+    min-width: 400px;
     padding: 5px 0 6px;
     border-bottom: 2px solid var(--border-color);
     margin-bottom: 4px;
@@ -447,10 +483,11 @@
 
   .cols {
     display: grid;
-    grid-template-columns: 112px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
-    gap: 4px;
+    grid-template-columns: 98px minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.25fr);
+    row-gap: 3px;
+    column-gap: 4px;
     width: 100%;
-    min-width: 380px;
+    min-width: 400px;
   }
   .colHead {
     text-align: center;
@@ -465,21 +502,38 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  .colHead.hora {
+    background: var(--bg-surface);
+    color: var(--week-num-color);
+    border-color: var(--accent-border);
+  }
   .colHead.trabajo { background: #4a2a2a; color: #ff9a9a; }
   .colHead.estudio { background: #2a3a4a; color: #9ac9ff; }
-  .colHead.resultado { background: #2a4a2a; color: #9aff9a; }
+  .colHead.combinado { background: #2c3e35; color: #b8f2cf; }
 
   .hourLabel {
     text-align: right;
-    padding: 2px 6px;
+    padding: 0 6px;
     font-size: 10px;
-    color: var(--text-muted);
-    line-height: 24px;
+    font-weight: 700;
+    color: var(--text-main);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--accent-border);
+    border-radius: 3px;
+    height: 30px;
+    line-height: 28px;
     white-space: nowrap;
     min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
+  .hourLabel.alt-hour {
+    background: var(--bg-card);
+  }
+
   .cell {
-    height: 24px;
+    height: 30px;
     min-width: 0;
     max-width: 100%;
     border-radius: 3px;
@@ -498,11 +552,74 @@
     color: #fff;
   }
   .cell.estudio { background: #354a5c; border-color: #4a6a8a; }
-  .cell.resultado { cursor: default; }
+
+  .multiWorkStrip {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 2px;
+  }
+  .multiWorkSeg {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 2px;
+    font-size: 8.5px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    line-height: 1;
+  }
+  .multiWorkSeg + .multiWorkSeg {
+    border-left: 1px solid rgba(255, 255, 255, 0.7);
+  }
+
+  .cell.combinado {
+    cursor: pointer;
+    padding: 0;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    background: var(--bg-card);
+  }
+  .dualSlot {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 1.1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: #fff;
+  }
+  .dualSlot.singleText {
+    padding: 0 4px;
+  }
+  .dualSlot + .dualSlot {
+    border-top: 1px dashed rgba(255, 255, 255, 0.65);
+  }
+  .dualSlot.emptySlot {
+    padding: 0 4px;
+    background: transparent;
+    color: var(--text-muted);
+    font-weight: 400;
+    font-style: italic;
+  }
 
   .dayTools { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
 
-  /* VISTA SEMANAL: DOS BARRAS FIJAS + ENCABEZADO DE DÍAS FIJO + HORARIO DESLIZABLE */
+  /* VISTA SEMANAL */
   .weekNavBar {
     position: sticky;
     top: var(--top-stack-height);
@@ -558,7 +675,7 @@
     z-index: 40;
     background: var(--bg-app);
     display: grid;
-    grid-template-columns: 74px repeat(7, minmax(0, 1fr));
+    grid-template-columns: 78px repeat(7, minmax(0, 1fr));
     gap: 3px;
     width: 100%;
     padding: 5px 0 6px;
@@ -573,8 +690,9 @@
   }
   .weekGrid {
     display: grid;
-    grid-template-columns: 74px repeat(7, minmax(0, 1fr));
-    gap: 3px;
+    grid-template-columns: 78px repeat(7, minmax(0, 1fr));
+    row-gap: 3px;
+    column-gap: 3px;
     width: 100%;
   }
   .weekCornerBox {
@@ -627,13 +745,44 @@
     min-width: 0;
     overflow: hidden;
   }
-  .weekColHead.today { background: #4a3a1a; border: 1px solid #ffb84d; color: #fff; }
+  .weekColHead.today {
+    background: #4a3a1a;
+    border: 2px solid #ffb84d;
+    border-bottom: none;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    color: #fff;
+  }
   .weekColHead .wd { display: block; font-size: 9px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .weekColHead .dn { display: block; font-size: 13px; }
+  .weekColHead .weekDayAgendaBadge {
+    display: block;
+    font-size: 8px;
+    margin-top: 2px;
+    padding: 1px 2px;
+    border-radius: 2px;
+    background: rgba(217, 130, 0, 0.22);
+    color: #ffcc66;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .weekColHead .weekDayNoteBadge {
+    display: block;
+    font-size: 8px;
+    margin-top: 1px;
+    padding: 1px 2px;
+    border-radius: 2px;
+    background: rgba(164, 114, 232, 0.22);
+    color: #e2b8ff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
   .weekColHead .btnOpenNotesWeek { background: var(--accent-color); color: #fff; border: none; font-size: 8px; padding: 2px; margin-top: 2px; border-radius: 2px; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
   .weekHourScroll {
-    height: 22px;
+    height: 32px;
     min-width: 0;
     max-width: 100%;
     overflow-x: auto;
@@ -642,43 +791,79 @@
     scrollbar-width: none;
     display: flex;
     align-items: center;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--accent-border);
+    border-radius: 3px;
   }
   .weekHourScroll::-webkit-scrollbar { display: none; }
+  .weekHourScroll.alt-hour {
+    background: var(--bg-card);
+  }
 
   .weekHourLabel {
     text-align: right;
     padding: 0 4px;
     font-size: 9px;
-    color: var(--text-muted);
-    line-height: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 30px;
     white-space: nowrap;
     width: 100%;
     flex-shrink: 0;
   }
+
   .weekCell {
-    height: 22px;
+    height: 32px;
     min-width: 0;
     max-width: 100%;
-    border-radius: 2px;
+    border-radius: 3px;
     background: var(--bg-card);
     border: 1px solid var(--border-color);
     cursor: pointer;
-    font-size: 9px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    white-space: nowrap;
-    padding: 0 3px;
-    line-height: 20px;
+    font-size: 8.5px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     position: relative;
     color: #fff;
     user-select: none;
     -webkit-user-select: none;
     -webkit-touch-callout: none;
   }
-  .weekCell::-webkit-scrollbar { display: none; }
-  .weekCell.mixed { background: var(--bg-control); border-color: var(--border-color); }
+  .weekCell.today-col {
+    border-left: 2px solid #ffb84d;
+    border-right: 2px solid #ffb84d;
+    border-radius: 0;
+    box-shadow: inset 0 0 0 1px rgba(255, 184, 77, 0.22);
+  }
+  .weekCell.today-col.today-first-row {
+    border-top: 2px solid #ffb84d;
+  }
+  .weekCell.today-col.today-last-row {
+    border-bottom: 2px solid #ffb84d;
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
+  }
+
+  .weekSlot {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    line-height: 1.1;
+    font-weight: 600;
+  }
+  .weekSlot.singleText {
+    padding: 0 3px;
+  }
+  .weekSlot + .weekSlot {
+    border-top: 1px solid rgba(255, 255, 255, 0.6);
+  }
 
   /* CENTRO DE NOTAS Y EVALUACIONES ORDENADO POR FECHA */
   .allNotesDateGroup {
@@ -883,44 +1068,150 @@
     .calDay { min-height: 60px; padding: 3px; font-size: 9px; }
     .calDay .dayNum { font-size: 11px; }
     .dayNavBar h2 { font-size: 13px; }
-    .dayColsHeadRow, .cols { grid-template-columns: 98px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 2px; min-width: 350px; }
-    .hourLabel { font-size: 9px; padding: 2px 4px; }
+    .dayColsHeadRow, .cols { grid-template-columns: 82px minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.25fr); gap: 2px; min-width: 365px; }
+    .hourLabel { font-size: 9px; padding: 0 3px; line-height: 28px; }
+    .multiWorkSeg { font-size: 7.5px; }
     .weekFixedTop, .weekGrid { grid-template-columns: 58px repeat(7, minmax(0, 1fr)); gap: 2px; }
     .weekCornerNum { font-size: 12px; }
     .themeSwatches { grid-template-columns: 1fr; }
   }
 
-  @media (max-height: 500px) and (orientation: landscape) {
+  /* MODO HORIZONTAL (TELÉFONO DE LADO): SOLO LECTURA LIMPIA + BARRA INFERIOR */
+  @media (orientation: landscape) and (max-height: 560px) {
     :root {
-      --brand-bar-height: 34px;
-      --sub-bar-height: 36px;
-      --top-stack-height: 70px;
+      --brand-bar-height: 32px;
+      --sub-bar-height: 0px;
+      --top-stack-height: 32px;
       --cal-month-bar-height: 32px;
-      --cal-toolbar-height: 34px;
+      --cal-toolbar-height: 0px;
       --week-nav-bar-height: 32px;
-      --week-toolbar-height: 34px;
+      --week-toolbar-height: 0px;
       --day-nav-bar-height: 32px;
-      --day-toolbar-height: 34px;
-      --day-brush-bar-height: 32px;
-      --day-head-bar-height: 30px;
+      --day-toolbar-height: 0px;
+      --day-brush-bar-height: 0px;
+      --day-head-bar-height: 28px;
     }
-    body { padding-bottom: 46px; }
-    .bottomNavBar { height: 42px; padding: 4px 8px; }
-    .bottomNavBar .nav-mode-btn { font-size: 11px; padding: 3px 6px; }
-    header { padding: 2px 10px; }
-    header h1 { font-size: 14px; }
-    .topActionBar { padding: 2px 8px; }
-    .weekFixedTop, .weekGrid { grid-template-columns: 58px repeat(7, minmax(0, 1fr)); gap: 2px; }
-    .dayColsHeadRow, .cols { grid-template-columns: 98px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 2px; min-width: 350px; }
-    .hourLabel { font-size: 8px; line-height: 16px; padding: 0 2px; }
-    .weekHourScroll, .weekCell { height: 18px; }
-    .weekHourLabel { font-size: 8px; line-height: 18px; padding: 0 2px; }
-    .cell { height: 16px; font-size: 8px; }
-    .weekCell { font-size: 8px; line-height: 16px; }
-    .colHead { padding: 2px; font-size: 10px; }
-    .calDay { min-height: 40px; padding: 2px; font-size: 8px; }
-    .calDay .mini { font-size: 7px; }
-    .modalBox { max-height: 96vh; padding: 10px; }
+    body {
+      padding-top: var(--top-stack-height);
+      padding-bottom: 44px;
+    }
+    header {
+      padding: 2px 10px;
+    }
+    header h1 {
+      font-size: 14px;
+    }
+    .topActionBar {
+      display: none !important;
+    }
+    .bottomNavBar {
+      display: grid !important;
+      height: 38px;
+      padding: 3px 8px;
+    }
+    .bottomNavBar .nav-mode-btn {
+      font-size: 11px;
+      padding: 2px 6px;
+    }
+    .view-section {
+      padding: 4px 8px 10px;
+    }
+    .view-section > .hint {
+      display: none !important;
+    }
+
+    /* Calendario en horizontal: solo barra de mes + nombres de días + cuadrícula */
+    .calScrollToolbar {
+      display: none !important;
+    }
+    .calDayNamesRow {
+      top: var(--top-stack-height);
+      padding: 2px 0;
+      margin-bottom: 3px;
+    }
+    .calDay {
+      min-height: 46px;
+      padding: 3px 4px;
+      font-size: 9.5px;
+    }
+    .calDay .dayNum {
+      font-size: 11px;
+      margin-bottom: 1px;
+    }
+    .calDay .mini {
+      font-size: 8px;
+      margin-top: 1px;
+      padding: 0 2px;
+    }
+
+    /* Semana en horizontal: solo barra de semana + encabezados limpios + cuadrícula de horas */
+    .weekScrollToolbar {
+      display: none !important;
+    }
+    .weekFixedTop {
+      top: var(--top-stack-height);
+      grid-template-columns: 64px repeat(7, minmax(0, 1fr));
+      gap: 2px;
+      padding: 2px 0 3px;
+      margin-bottom: 2px;
+    }
+    .weekGrid {
+      grid-template-columns: 64px repeat(7, minmax(0, 1fr));
+      gap: 2px;
+      row-gap: 2px;
+    }
+    .weekColHead .btnOpenNotesWeek {
+      display: none !important;
+    }
+    .weekColHead .dn {
+      font-size: 11px;
+    }
+    .weekCornerNum {
+      font-size: 12px;
+    }
+    .weekHourScroll, .weekCell {
+      height: 26px;
+    }
+    .weekHourLabel {
+      font-size: 8.5px;
+      line-height: 24px;
+      padding: 0 3px;
+    }
+
+    /* Día en horizontal: solo navegación del día + columnas de lectura (sin edición ni notas extra) */
+    .dayScrollToolbar,
+    .dayWorkBrushBar,
+    .dayStudyBrushBar,
+    .dayAgendaBanner,
+    .dayTools {
+      display: none !important;
+    }
+    .dayColsHeadRow {
+      top: calc(var(--top-stack-height) + var(--day-nav-bar-height));
+      grid-template-columns: 88px minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: 2px;
+      min-width: 365px;
+      padding: 2px 0 3px;
+      margin-bottom: 2px;
+    }
+    .cols {
+      grid-template-columns: 88px minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: 2px;
+      row-gap: 2px;
+      min-width: 365px;
+    }
+    .hourLabel, .cell {
+      height: 25px;
+      line-height: 23px;
+      font-size: 9px;
+    }
+    .multiWorkSeg {
+      font-size: 7.5px;
+    }
+    .modalBox {
+      max-height: 96vh;
+      padding: 10px;
+    }
   }
 </style>
 </head>
@@ -982,10 +1273,6 @@
     <select id="dayFilterWork" class="globalWorkFilter" title="Mostrar Trabajos">
       <option value="">Mostrar: Trabajos</option>
     </select>
-    <select id="dayPriority" title="Prioridad Día">
-      <option value="trabajo">Prioridad Día: Trabajo</option>
-      <option value="estudio">Prioridad Día: Estudio</option>
-    </select>
   </div>
 
   <div class="dayBrushTrack dayWorkBrushBar" id="dayWorkBrushBar" aria-label="Trabajo Pincel">
@@ -998,6 +1285,8 @@
     <label for="daySubjectSelect">Estudio (Pincel Materia):</label>
     <select id="daySubjectSelect"></select>
   </div>
+
+  <div class="dayAgendaBanner" id="dayAgendaBanner"></div>
 
   <div class="dayColsHeadRow" id="dayColsHeadRow"></div>
 
@@ -1200,7 +1489,7 @@
 <div id="dayNotesModal" class="modal">
   <div class="modalBox">
     <h3 id="modalNotesTitle">Notas y Evaluaciones</h3>
-    
+
     <h4 style="margin:10px 0 4px; color:#d98200; font-size:14px;">Evaluaciones / Tareas</h4>
     <div id="modalEvalsList"></div>
     <button id="openAddEvalModal" style="width:100%; margin-top:6px; background:#4a7c59; color:#fff; border:none; font-size:12px;">+ A&ntilde;adir Evaluaci&oacute;n</button>
@@ -1250,7 +1539,7 @@
 <!-- Modal patrones de trabajo -->
 <div id="patternModal" class="modal">
   <div class="modalBox">
-    <h3>Patrones de trabajo (M&uacute;ltiples)</h3>
+    <h3>Patrones de trabajo (Hasta 10)</h3>
     <div id="patternsListContainer"></div>
     <div class="row">
       <button id="patAddBtn">+ A&ntilde;adir trabajo</button>
@@ -1270,7 +1559,7 @@
   <div class="modalBox" style="max-width: 600px;">
     <h3>Marcar Días Libres / Sueltos por Trabajo</h3>
     <p class="hint">Selecciona primero un trabajo y haz clic en los días del calendario para marcarlos o desmarcarlos libremente.</p>
-    
+
     <label>Selecciona el trabajo:</label>
     <select id="manualJobSelect" style="margin-bottom: 10px;"></select>
 
@@ -1355,7 +1644,7 @@ function showAppAlert(message, title = "Aviso") {
     document.getElementById('customAlertText').textContent = message;
     const modal = document.getElementById('customAlertModal');
     modal.classList.add('open');
-    
+
     const okBtn = document.getElementById('customAlertOkBtn');
     const handler = () => {
       modal.classList.remove('open');
@@ -1371,20 +1660,20 @@ function showAppConfirm(message) {
     document.getElementById('customConfirmText').textContent = message;
     const modal = document.getElementById('customConfirmModal');
     modal.classList.add('open');
-    
+
     const yesBtn = document.getElementById('customConfirmYesBtn');
     const noBtn = document.getElementById('customConfirmNoBtn');
-    
+
     const cleanup = (result) => {
       modal.classList.remove('open');
       yesBtn.removeEventListener('click', yesHandler);
       noBtn.removeEventListener('click', noHandler);
       resolve(result);
     };
-    
+
     const yesHandler = () => cleanup(true);
     const noHandler = () => cleanup(false);
-    
+
     yesBtn.addEventListener('click', yesHandler);
     noBtn.addEventListener('click', noHandler);
   });
@@ -1392,6 +1681,7 @@ function showAppConfirm(message) {
 
 // ==================== ESTADO ====================
 const STORAGE_KEY = 'miHorario_v1';
+const MAX_JOBS = 10;
 
 const DARK_THEME_DEFAULTS = {
   mode: 'dark',
@@ -1416,7 +1706,6 @@ const LIGHT_THEME_DEFAULTS = {
 };
 
 let state = {
-  globalPriority: 'trabajo',
   patterns: [],
   subjects: [],
   jobHourTemplates: {},
@@ -1435,8 +1724,15 @@ let weekStartDate = null;
 let isLocked = true;
 let currentWorkFilter = '';
 
-const DEFAULT_JOB_COLORS = ['#e65c5c', '#5ce6a1', '#e6c25c', '#5cc2e6', '#d95ce6'];
+const DEFAULT_JOB_COLORS = [
+  '#e65c5c', '#5ce6a1', '#e6c25c', '#5cc2e6', '#d95ce6',
+  '#e68a4c', '#7c9ce6', '#b8e65c', '#e65c9a', '#5ce6d6'
+];
 const DEFAULT_SUB_COLORS = ['#354a5c', '#4a355c', '#355c4a', '#5c4a35', '#5c354a'];
+
+function isLandscapeViewMode() {
+  return window.matchMedia && window.matchMedia('(orientation: landscape) and (max-height: 560px)').matches;
+}
 
 function getJobColor(index) {
   if (state.patterns && state.patterns[index] && state.patterns[index].color) {
@@ -1447,8 +1743,10 @@ function getJobColor(index) {
 
 function getJobColorByName(jobName) {
   if (state.patterns) {
-    const found = state.patterns.find(p => p.name === jobName);
-    if (found && found.color) return found.color;
+    const idx = state.patterns.findIndex(p => p.name === jobName);
+    if (idx >= 0) {
+      return state.patterns[idx].color || DEFAULT_JOB_COLORS[idx % DEFAULT_JOB_COLORS.length];
+    }
   }
   return '#e65c5c';
 }
@@ -1459,6 +1757,32 @@ function getSubjectColor(subName) {
     if (found && found.color) return found.color;
   }
   return '#354a5c';
+}
+
+function formatJobSnippet(name, totalCount) {
+  if (!name) return '';
+  const clean = name.trim();
+  if (totalCount <= 1) return clean;
+  if (totalCount <= 3) return clean.length > 7 ? clean.slice(0, 6) + '…' : clean;
+  if (totalCount <= 6) return clean.length > 4 ? clean.slice(0, 4) : clean;
+  return clean.length > 3 ? clean.slice(0, 3) : clean;
+}
+
+function createMultiWorkStrip(jobsList) {
+  const strip = document.createElement('div');
+  strip.className = 'multiWorkStrip';
+  const total = jobsList.length;
+
+  jobsList.forEach(jobName => {
+    const seg = document.createElement('div');
+    seg.className = 'multiWorkSeg';
+    seg.style.backgroundColor = getJobColorByName(jobName);
+    seg.textContent = formatJobSnippet(jobName, total);
+    seg.title = jobName;
+    strip.appendChild(seg);
+  });
+
+  return strip;
 }
 
 function formatHour12(timeStr) {
@@ -1673,7 +1997,7 @@ function load() {
 async function triggerSecretReset() {
   const confirmacion1 = await showAppConfirm("⚠️ ¿Estás seguro de que deseas borrar ABSOLUTAMENTE TODO?\n\nSe eliminarán todos tus horarios, bloques, notas y configuraciones guardadas.");
   if (!confirmacion1) return;
-  
+
   const confirmacion2 = prompt("Para confirmar el borrado total, escribe la palabra: BORRAR");
   if (confirmacion2 === "BORRAR" || confirmacion2 === "borrar") {
     localStorage.removeItem(STORAGE_KEY);
@@ -1787,7 +2111,7 @@ function formatDate(iso) {
   return `${dias[d.getDay()]} ${d.getDate()} de ${meses[d.getMonth()]} de ${d.getFullYear()}`;
 }
 function getDay(iso) {
-  if (!state.days[iso]) state.days[iso] = { trabajo: {}, estudio: {}, priority: '', evaluations: [], notes: [] };
+  if (!state.days[iso]) state.days[iso] = { trabajo: {}, estudio: {}, evaluations: [], notes: [] };
   normalizeDayWorkData(state.days[iso]);
   if (!state.days[iso].evaluations) state.days[iso].evaluations = [];
   if (state.days[iso].notes === undefined) {
@@ -1817,9 +2141,9 @@ function getAvailableSubjects() {
 }
 
 function getActiveWorkLabelsWithColors(iso) {
-  const result = []; 
+  const result = [];
   const targetDate = parseISO(iso);
-  
+
   if (state.patterns && state.patterns.length > 0) {
     state.patterns.forEach((pat, idx) => {
       if (!pat.enabled) return;
@@ -1850,11 +2174,6 @@ function getActiveWorkLabelsWithColors(iso) {
   return result;
 }
 
-function effectivePriority(iso) {
-  const day = state.days[iso];
-  if (day && day.priority) return day.priority;
-  return state.globalPriority;
-}
 function getMondayOf(date) {
   const d = new Date(date);
   const day = d.getDay();
@@ -2023,6 +2342,7 @@ window.deleteCenterEval = async function(iso, idx) {
   renderAllNotesGroupedByDate();
   renderCalendar();
   renderWeek();
+  renderDay();
 };
 
 window.deleteCenterNote = async function(iso, idx) {
@@ -2036,6 +2356,7 @@ window.deleteCenterNote = async function(iso, idx) {
   renderAllNotesGroupedByDate();
   renderCalendar();
   renderWeek();
+  renderDay();
 };
 
 window.jumpToDayFromCenter = function(iso) {
@@ -2080,6 +2401,7 @@ document.getElementById('centerAddEntryBtn').onclick = async () => {
   renderAllNotesGroupedByDate();
   renderCalendar();
   renderWeek();
+  renderDay();
 };
 
 document.getElementById('closeAllNotesCenterBtn').onclick = () => {
@@ -2134,11 +2456,10 @@ function openWeekHourInspector(iso, blockIdx) {
   const allJobs = day.trabajo[blockIdx] || [];
   const visibleJobs = currentWorkFilter ? allJobs.filter(j => j === currentWorkFilter) : allJobs;
   const studySub = day.estudio[blockIdx] || '';
-  const prio = effectivePriority(iso);
 
   let html = '';
 
-  html += `<div class="inspectorSection"><div class="inspectorSectionTitle">Trabajo en esta hora</div>`;
+  html += `<div class="inspectorSection"><div class="inspectorSectionTitle">Trabajos en esta hora (${visibleJobs.length})</div>`;
   if (visibleJobs.length > 0) {
     html += visibleJobs.map(j =>
       `<span class="inspectorBadge" style="background:${getJobColorByName(j)}">${j}</span>`
@@ -2154,10 +2475,7 @@ function openWeekHourInspector(iso, blockIdx) {
   if (studySub) {
     html += `<span class="inspectorBadge" style="background:${getSubjectColor(studySub)}">${studySub}</span>`;
     if (visibleJobs.length > 0) {
-      const winnerText = prio === 'trabajo'
-        ? `Prioridad del día: Trabajo (${visibleJobs.join(' / ')})`
-        : `Prioridad del día: Estudio (${studySub})`;
-      html += `<div class="hint" style="margin-top:6px;">${winnerText}</div>`;
+      html += `<div class="hint" style="margin-top:6px;">Coinciden trabajo y estudio en este bloque.</div>`;
     }
   } else {
     html += `<span class="hint">Sin materia asignada en este bloque.</span>`;
@@ -2283,9 +2601,14 @@ document.addEventListener('pointercancel', () => {
 const lockBtn = document.getElementById('lockBtn');
 const dayViewEl = document.getElementById('dayView');
 
+function canEditDayNow() {
+  return !isLocked && !isLandscapeViewMode();
+}
+
 function syncDayLockUI() {
-  dayViewEl.classList.toggle('editing-mode', !isLocked);
-  if (isLocked) {
+  const landscapeReadOnly = isLandscapeViewMode();
+  dayViewEl.classList.toggle('editing-mode', !isLocked && !landscapeReadOnly);
+  if (isLocked || landscapeReadOnly) {
     lockBtn.textContent = '\ud83d\udd12 Modo Bloqueo';
     lockBtn.classList.add('lock-active');
     document.getElementById('editHint').textContent = 'Modo bloqueo activo: desliza para cambiar de día o toca para ver.';
@@ -2299,9 +2622,19 @@ function syncDayLockUI() {
 }
 
 lockBtn.onclick = () => {
+  if (isLandscapeViewMode()) return;
   isLocked = !isLocked;
   syncDayLockUI();
 };
+
+if (window.matchMedia) {
+  const landscapeMq = window.matchMedia('(orientation: landscape) and (max-height: 560px)');
+  const handleOrientationChange = () => {
+    syncDayLockUI();
+  };
+  if (landscapeMq.addEventListener) landscapeMq.addEventListener('change', handleOrientationChange);
+  else if (landscapeMq.addListener) landscapeMq.addListener(handleOrientationChange);
+}
 
 // ==================== EXPORTAR IMAGEN ====================
 function exportToImage(elementId, filename) {
@@ -2347,7 +2680,7 @@ document.querySelectorAll('.globalWorkFilter').forEach(select => {
   select.onchange = (e) => {
     currentWorkFilter = e.target.value;
     document.querySelectorAll('.globalWorkFilter').forEach(s => s.value = currentWorkFilter);
-    
+
     if (currentWorkFilter) {
       const brushSelect = document.getElementById('dayWorkSelect');
       if (brushSelect) brushSelect.value = currentWorkFilter;
@@ -2401,7 +2734,7 @@ function makeCalDay(y, m, d, otherMonth) {
   if (iso === toISO(new Date())) el.classList.add('today');
 
   let activeWorks = getActiveWorkLabelsWithColors(iso);
-  
+
   const day = state.days[iso];
   if (day && day.trabajo) {
     normalizeDayWorkData(day);
@@ -2447,7 +2780,7 @@ function makeCalDay(y, m, d, otherMonth) {
     const studySet = new Set(Object.values(day.estudio));
     studySet.forEach(subName => {
       const s = document.createElement('div');
-      s.className = 'mini est'; 
+      s.className = 'mini est';
       s.style.backgroundColor = getSubjectColor(subName);
       s.textContent = 'E: ' + subName;
       el.appendChild(s);
@@ -2537,13 +2870,14 @@ let daySwipeStartX = 0;
 let daySwipeStartY = 0;
 
 daySwipeZone.addEventListener('touchstart', e => {
-  if (!isLocked || painting) return;
+  if (!canEditDayNow() === false ? false : false) {}
+  if (painting) return;
   daySwipeStartX = e.changedTouches[0].screenX;
   daySwipeStartY = e.changedTouches[0].screenY;
 }, {passive: true});
 
 daySwipeZone.addEventListener('touchend', e => {
-  if (!isLocked || painting) return;
+  if (painting) return;
   const dx = e.changedTouches[0].screenX - daySwipeStartX;
   const dy = e.changedTouches[0].screenY - daySwipeStartY;
   if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) {
@@ -2633,14 +2967,46 @@ function getTargetBrushJob() {
   return currentWorkFilter || document.getElementById('dayWorkSelect').value || 'Trabajo';
 }
 
+function renderDayAgendaBanner(day) {
+  const banner = document.getElementById('dayAgendaBanner');
+  const evals = day.evaluations || [];
+  const notes = day.notes || [];
+
+  if (evals.length === 0 && notes.length === 0) {
+    banner.innerHTML = `<span class="hint">Sin evaluaciones ni notas registradas en este día. Toca <strong>+ Notas y Evaluación Aquí</strong> para agregar.</span>`;
+    return;
+  }
+
+  let html = '';
+  if (evals.length > 0) {
+    html += `<div class="dayAgendaBannerRow"><strong>Evaluaciones / Tareas:</strong>`;
+    evals.forEach(ev => {
+      html += `<span class="dayAgendaTagEval">${ev.done ? '✓ ' : ''}${ev.subject}: ${ev.title}</span>`;
+    });
+    html += `</div>`;
+  }
+  if (notes.length > 0) {
+    html += `<div class="dayAgendaBannerRow"><strong>Notas:</strong>`;
+    notes.forEach(n => {
+      html += `<span class="dayAgendaTagNote">${n}</span>`;
+    });
+    html += `</div>`;
+  }
+  banner.innerHTML = html;
+}
+
 function renderDayHeaders() {
   const headRow = document.getElementById('dayColsHeadRow');
   headRow.innerHTML = '';
-  headRow.appendChild(document.createElement('div'));
+
+  const hH = document.createElement('div');
+  hH.className = 'colHead hora';
+  hH.textContent = 'HORA';
+  headRow.appendChild(hH);
 
   const hT = document.createElement('div');
   hT.className = 'colHead trabajo';
-  hT.textContent = 'TRABAJO';
+  hT.textContent = 'TRABAJOS';
   headRow.appendChild(hT);
 
   const hE = document.createElement('div');
@@ -2648,10 +3014,28 @@ function renderDayHeaders() {
   hE.textContent = 'ESTUDIO';
   headRow.appendChild(hE);
 
-  const hR = document.createElement('div');
-  hR.className = 'colHead resultado';
-  hR.textContent = 'RESULTADO';
-  headRow.appendChild(hR);
+  const hC = document.createElement('div');
+  hC.className = 'colHead combinado';
+  hC.textContent = 'TRABAJOS + ESTUDIO';
+  headRow.appendChild(hC);
+}
+
+function makeDualSlot(content, bgColor, isEmpty = false) {
+  const slot = document.createElement('div');
+  if (isEmpty) {
+    slot.className = 'dualSlot emptySlot';
+    slot.textContent = '—';
+    return slot;
+  }
+  slot.className = 'dualSlot';
+  if (Array.isArray(content)) {
+    slot.appendChild(createMultiWorkStrip(content));
+  } else {
+    slot.classList.add('singleText');
+    if (bgColor) slot.style.backgroundColor = bgColor;
+    slot.textContent = content;
+  }
+  return slot;
 }
 
 function renderDay() {
@@ -2661,46 +3045,44 @@ function renderDay() {
   if (!currentDate) currentDate = toISO(new Date());
   document.getElementById('dayTitle').textContent = formatShortDayTitle(currentDate);
   const day = getDay(currentDate);
-  document.getElementById('dayPriority').value = day.priority || state.globalPriority;
+  renderDayAgendaBanner(day);
 
   const cols = document.getElementById('cols');
   cols.innerHTML = '';
 
-  const prio = effectivePriority(currentDate);
   const blocks = state.blocks || defaultBlocks();
 
   blocks.forEach((blk, idx) => {
     const hl = document.createElement('div');
-    hl.className = 'hourLabel';
-    hl.textContent = `${formatHour12(blk.ini)} - ${formatHour12(blk.fin)}`;
+    hl.className = 'hourLabel' + (idx % 2 === 1 ? ' alt-hour' : '');
+    const hourText = `${formatHour12(blk.ini)} - ${formatHour12(blk.fin)}`;
+    hl.textContent = hourText;
+    hl.title = hourText + (blk.label ? ` (${blk.label})` : '');
     cols.appendChild(hl);
 
     const allJobsInBlock = day.trabajo[idx] || [];
-    const visibleJobs = currentWorkFilter 
+    const visibleJobs = currentWorkFilter
       ? allJobsInBlock.filter(j => j === currentWorkFilter)
       : allJobsInBlock;
 
     const ct = document.createElement('div');
     ct.className = 'cell'; ct.dataset.col = 'trabajo'; ct.dataset.h = idx;
-    if (visibleJobs.length > 0) { 
-      ct.classList.add('trabajo'); 
-      if (visibleJobs.length === 1) {
-        ct.style.backgroundColor = getJobColorByName(visibleJobs[0]);
-        ct.textContent = visibleJobs[0];
-      } else {
-        ct.style.background = `linear-gradient(90deg, ${getJobColorByName(visibleJobs[0])} 50%, ${getJobColorByName(visibleJobs[1])} 50%)`;
-        ct.textContent = visibleJobs.join(' / ');
-        ct.title = 'Trabajos simultáneos: ' + visibleJobs.join(', ');
-      }
+    const hasWork = visibleJobs.length > 0;
+    if (hasWork) {
+      ct.classList.add('trabajo');
+      ct.style.padding = '0';
+      ct.appendChild(createMultiWorkStrip(visibleJobs));
+      ct.title = `Trabajos (${visibleJobs.length}): ` + visibleJobs.join(', ');
     }
     cols.appendChild(ct);
 
     const e = day.estudio[idx] || null;
     const ce = document.createElement('div');
     ce.className = 'cell'; ce.dataset.col = 'estudio'; ce.dataset.h = idx;
-    if (e) { 
+    const studyBg = e ? getSubjectColor(e) : '';
+    if (e) {
       ce.className = 'cell estudio';
-      ce.style.backgroundColor = getSubjectColor(e);
+      ce.style.backgroundColor = studyBg;
       ce.textContent = e;
       ce.title = e;
     } else {
@@ -2709,40 +3091,28 @@ function renderDay() {
     }
     cols.appendChild(ce);
 
-    const cr = document.createElement('div');
-    cr.className = 'cell resultado';
-    const hasWork = visibleJobs.length > 0;
-    const workLabel = visibleJobs.join(' / ');
+    const cc = document.createElement('div');
+    cc.className = 'cell combinado';
+    const hasStudy = Boolean(e);
+    const workSummary = hasWork ? visibleJobs.join(', ') : '';
 
-    if (hasWork && e) {
-      cr.classList.add('conflict');
-      if (prio === 'trabajo') {
-        cr.classList.add('conflict-t');
-        cr.style.backgroundColor = getJobColorByName(visibleJobs[0]);
-        cr.textContent = workLabel;
-        cr.title = 'Conflicto (Gana Trabajo): ' + workLabel + ' | Desplazado: ' + e;
-      } else {
-        cr.classList.add('conflict-e');
-        cr.style.backgroundColor = getSubjectColor(e);
-        cr.textContent = e;
-        cr.title = 'Conflicto (Gana Estudio): ' + e + ' | Desplazado: ' + workLabel;
-      }
-    } else if (hasWork) { 
-      cr.classList.add('win-t'); 
-      if (visibleJobs.length === 1) {
-        cr.style.backgroundColor = getJobColorByName(visibleJobs[0]);
-      } else {
-        cr.style.background = `linear-gradient(90deg, ${getJobColorByName(visibleJobs[0])} 50%, ${getJobColorByName(visibleJobs[1])} 50%)`;
-      }
-      cr.textContent = workLabel; 
+    if (hasWork && hasStudy) {
+      cc.appendChild(makeDualSlot(visibleJobs, '', false));
+      cc.appendChild(makeDualSlot(e, studyBg, false));
+      cc.title = `${hourText}\nTrabajos: ${workSummary}\nEstudio: ${e}`;
+    } else if (hasWork) {
+      cc.appendChild(makeDualSlot(visibleJobs, '', false));
+      cc.appendChild(makeDualSlot('', '', true));
+      cc.title = `${hourText}\nTrabajos: ${workSummary}`;
+    } else if (hasStudy) {
+      cc.appendChild(makeDualSlot('', '', true));
+      cc.appendChild(makeDualSlot(e, studyBg, false));
+      cc.title = `${hourText}\nEstudio: ${e}`;
+    } else {
+      cc.title = `${hourText}\nBloque libre`;
     }
-    else if (e) { 
-      cr.classList.add('win-e'); 
-      cr.style.backgroundColor = getSubjectColor(e);
-      cr.textContent = e;
-      cr.title = e;
-    }
-    cols.appendChild(cr);
+    cc.onclick = () => openWeekHourInspector(currentDate, idx);
+    cols.appendChild(cc);
   });
 }
 
@@ -2753,7 +3123,7 @@ let draftSubjects = [];
 function renderSubjectsEditor() {
   const container = document.getElementById('subjectsListContainer');
   container.innerHTML = '';
-  
+
   if (!draftSubjects || draftSubjects.length === 0) {
     container.innerHTML = '<div style="font-size:12px; opacity:0.7; text-align:center; padding:10px;">No hay materias configuradas aún.</div>';
     return;
@@ -2792,8 +3162,8 @@ document.getElementById('openSubjects').onclick = () => {
 document.getElementById('subAddBtn').onclick = async () => {
   if (draftSubjects.length >= 15) { await showAppAlert('Máximo 15 materias.'); return; }
   const newIdx = draftSubjects.length;
-  draftSubjects.push({ 
-    name: 'Materia ' + (newIdx + 1), 
+  draftSubjects.push({
+    name: 'Materia ' + (newIdx + 1),
     color: DEFAULT_SUB_COLORS[newIdx % DEFAULT_SUB_COLORS.length]
   });
   renderSubjectsEditor();
@@ -2811,7 +3181,7 @@ document.getElementById('subSave').onclick = async () => {
     const nameInput = item.querySelector('.subName');
     const name = nameInput.value.trim();
     const color = item.querySelector('.subColor').value || DEFAULT_SUB_COLORS[idx % DEFAULT_SUB_COLORS.length];
-    
+
     if (!name) {
       hasError = true;
       return;
@@ -2871,7 +3241,7 @@ function computeHorizonEndDate(startISO, jobName) {
 }
 
 document.getElementById('applyWorkHoursToPatternDays').onclick = async () => {
-  if (isLocked) return;
+  if (!canEditDayNow()) return;
   const selectedJob = getTargetBrushJob();
   if (!selectedJob) {
     await showAppAlert('Selecciona un trabajo en el menú desplegable.');
@@ -2991,7 +3361,7 @@ function openDayNotesModalFor(iso) {
   modalTargetISO = iso;
   const day = getDay(iso);
   document.getElementById('modalNotesTitle').textContent = `Notas y Evaluaciones: ${formatDate(iso)}`;
-  
+
   const evalList = document.getElementById('modalEvalsList');
   evalList.innerHTML = '';
   if (!day.evaluations || day.evaluations.length === 0) {
@@ -3123,7 +3493,7 @@ function syncWeekHorizontalScroll(sourceEl) {
   if (isSyncingWeekScroll) return;
   isSyncingWeekScroll = true;
   const targetLeft = sourceEl.scrollLeft;
-  document.querySelectorAll('#weekGrid .weekHourScroll, #weekGrid .weekCell').forEach(el => {
+  document.querySelectorAll('#weekGrid .weekHourScroll').forEach(el => {
     if (el !== sourceEl && el.scrollLeft !== targetLeft) {
       el.scrollLeft = targetLeft;
     }
@@ -3169,30 +3539,36 @@ function renderWeek() {
     const h = document.createElement('div');
     h.className = 'weekColHead';
     if (iso === hoyISO) h.classList.add('today');
-    
-    let evalBadge = '';
+
+    let agendaBadges = '';
     const day = state.days[iso];
-    if (day && day.evaluations && day.evaluations.length > 0) {
-      evalBadge = '<span style="color:#d98200; font-size:9px; display:block;">[Eval Pendiente]</span>';
+    if (day) {
+      if (day.evaluations && day.evaluations.length > 0) {
+        const pending = day.evaluations.filter(ev => !ev.done).length;
+        const labelEval = pending > 0 ? `[Eval: ${pending}]` : `[Eval: ${day.evaluations.length}✓]`;
+        agendaBadges += `<span class="weekDayAgendaBadge" title="${day.evaluations.map(ev => ev.subject + ': ' + ev.title).join(' | ')}">${labelEval}</span>`;
+      }
+      if (day.notes && day.notes.length > 0) {
+        agendaBadges += `<span class="weekDayNoteBadge" title="${day.notes.join(' | ')}">[Nota: ${day.notes.length}]</span>`;
+      }
     }
 
     h.innerHTML = `
       <span class="wd">${dias[i]}</span>
       <span class="dn">${d.getDate()}</span>
-      ${evalBadge}
+      ${agendaBadges}
       <button class="btnOpenNotesWeek" onclick="openDayNotesModalFor('${iso}')">Notas/Eval</button>
     `;
     fixedTop.appendChild(h);
   }
 
   const blocks = state.blocks || defaultBlocks();
-  const prioGlobal = state.globalPriority;
 
   blocks.forEach((blk, idx) => {
     const hourRangeText = `${formatHour12(blk.ini)} - ${formatHour12(blk.fin)}`;
     const hs = document.createElement('div');
-    hs.className = 'weekHourScroll';
-    hs.title = hourRangeText;
+    hs.className = 'weekHourScroll' + (idx % 2 === 1 ? ' alt-hour' : '');
+    hs.title = hourRangeText + (blk.label ? ` (${blk.label})` : '');
     const hl = document.createElement('div');
     hl.className = 'weekHourLabel';
     hl.textContent = hourRangeText;
@@ -3207,43 +3583,35 @@ function renderWeek() {
       const day = state.days[iso];
       if (day) normalizeDayWorkData(day);
 
-      const prio = (day && day.priority) ? day.priority : prioGlobal;
       const allJobs = (day && day.trabajo && day.trabajo[idx]) ? day.trabajo[idx] : [];
       const visibleJobs = currentWorkFilter ? allJobs.filter(j => j === currentWorkFilter) : allJobs;
       const e = (day && day.estudio) ? day.estudio[idx] : null;
 
       const cell = document.createElement('div');
       cell.className = 'weekCell';
-      const hasWork = visibleJobs.length > 0;
-      const workLabel = visibleJobs.join(' / ');
-
-      if (hasWork && e) {
-        cell.classList.add('mixed');
-        if (prio === 'trabajo') {
-          cell.style.backgroundColor = getJobColorByName(visibleJobs[0]);
-          cell.textContent = workLabel;
-        } else {
-          cell.style.backgroundColor = getSubjectColor(e);
-          cell.textContent = e;
-        }
-        cell.title = `${hourRangeText}\nTrabajo: ${workLabel}\nEstudio: ${e}`;
-      } else if (hasWork) {
-        if (visibleJobs.length === 1) {
-          cell.style.backgroundColor = getJobColorByName(visibleJobs[0]);
-        } else {
-          cell.style.background = `linear-gradient(90deg, ${getJobColorByName(visibleJobs[0])} 50%, ${getJobColorByName(visibleJobs[1])} 50%)`;
-        }
-        cell.textContent = workLabel;
-        cell.title = `${hourRangeText}\nTrabajo: ${workLabel}`;
-      } else if (e) {
-        cell.style.backgroundColor = getSubjectColor(e);
-        cell.textContent = e;
-        cell.title = `${hourRangeText}\nEstudio: ${e}`;
-      } else {
-        cell.title = hourRangeText;
+      if (iso === hoyISO) {
+        cell.classList.add('today-col');
+        if (idx === 0) cell.classList.add('today-first-row');
+        if (idx === blocks.length - 1) cell.classList.add('today-last-row');
       }
 
-      cell.addEventListener('scroll', () => syncWeekHorizontalScroll(cell), { passive: true });
+      const hasWork = visibleJobs.length > 0;
+      const hasStudy = Boolean(e);
+      const workSummary = visibleJobs.join(', ');
+
+      if (hasWork && hasStudy) {
+        cell.appendChild(makeWeekSlot(visibleJobs, ''));
+        cell.appendChild(makeWeekSlot(e, getSubjectColor(e)));
+        cell.title = `${hourRangeText}\nTrabajos: ${workSummary}\nEstudio: ${e}`;
+      } else if (hasWork) {
+        cell.appendChild(makeWeekSlot(visibleJobs, ''));
+        cell.title = `${hourRangeText}\nTrabajos: ${workSummary}`;
+      } else if (hasStudy) {
+        cell.appendChild(makeWeekSlot(e, getSubjectColor(e)));
+        cell.title = `${hourRangeText}\nEstudio: ${e}`;
+      } else {
+        cell.title = `${hourRangeText}\nBloque libre`;
+      }
 
       cell.addEventListener('pointerdown', ev => {
         if (ev.pointerType === 'mouse' && ev.button !== 0) return;
@@ -3269,14 +3637,27 @@ function renderWeek() {
   });
 }
 
+function makeWeekSlot(content, bg) {
+  const slot = document.createElement('div');
+  slot.className = 'weekSlot';
+  if (Array.isArray(content)) {
+    slot.appendChild(createMultiWorkStrip(content));
+  } else {
+    slot.classList.add('singleText');
+    if (bg) slot.style.backgroundColor = bg;
+    slot.textContent = content;
+  }
+  return slot;
+}
+
 // ==================== PINTAR ARRASTRANDO (INDEPENDIENTE POR TRABAJO) ====================
 let painting = false, paintMode = null, paintCol = null;
 
 document.addEventListener('mousedown', e => {
-  if (isLocked) return;
+  if (!canEditDayNow()) return;
   if (!document.getElementById('dayView').classList.contains('active-view')) return;
   const cell = e.target.closest('.cell');
-  if (!cell || cell.classList.contains('resultado')) return;
+  if (!cell || cell.classList.contains('combinado')) return;
   if (e.detail > 1) return;
   painting = true;
   paintCol = cell.dataset.col;
@@ -3296,7 +3677,7 @@ document.addEventListener('mousedown', e => {
 });
 
 document.addEventListener('mouseover', e => {
-  if (isLocked || !painting) return;
+  if (!canEditDayNow() || !painting) return;
   const cell = e.target.closest('.cell');
   if (!cell || cell.dataset.col !== paintCol) return;
   applyPaint(+cell.dataset.h);
@@ -3331,14 +3712,14 @@ function applyPaint(idx) {
 }
 
 document.addEventListener('dblclick', async e => {
-  if (isLocked) return;
+  if (!canEditDayNow()) return;
   if (!document.getElementById('dayView').classList.contains('active-view')) return;
   const cell = e.target.closest('.cell');
-  if (!cell || cell.classList.contains('resultado')) return;
+  if (!cell || cell.classList.contains('combinado')) return;
   const col = cell.dataset.col;
   const h = +cell.dataset.h;
   const day = getDay(currentDate);
-  
+
   if (col === 'estudio') {
     if (!day.estudio[h]) return;
     const subs = getAvailableSubjects();
@@ -3407,13 +3788,8 @@ document.getElementById('weekToday').onclick = () => {
   renderWeek();
 };
 
-document.getElementById('dayPriority').onchange = e => {
-  if (isLocked) return;
-  getDay(currentDate).priority = e.target.value; save(); renderDay();
-};
-
 document.getElementById('fillTrabajoDay').onclick = () => {
-  if (isLocked) return;
+  if (!canEditDayNow()) return;
   const day = getDay(currentDate);
   const lbl = getTargetBrushJob();
   const total = (state.blocks || defaultBlocks()).length;
@@ -3425,7 +3801,7 @@ document.getElementById('fillTrabajoDay').onclick = () => {
 };
 
 document.getElementById('clearTrabajo').onclick = async () => {
-  if (isLocked) return;
+  if (!canEditDayNow()) return;
   const msg = currentWorkFilter
     ? `¿Limpiar las horas de "${currentWorkFilter}" en este día?`
     : '¿Limpiar todas las horas de trabajo de este día?';
@@ -3445,7 +3821,7 @@ document.getElementById('clearTrabajo').onclick = async () => {
 };
 
 document.getElementById('fillEstudioDay').onclick = () => {
-  if (isLocked) return;
+  if (!canEditDayNow()) return;
   const day = getDay(currentDate);
   const lbl = document.getElementById('daySubjectSelect').value || 'Estudio';
   const total = (state.blocks || defaultBlocks()).length;
@@ -3454,7 +3830,7 @@ document.getElementById('fillEstudioDay').onclick = () => {
 };
 
 document.getElementById('clearEstudio').onclick = async () => {
-  if (isLocked) return;
+  if (!canEditDayNow()) return;
   const ok = await showAppConfirm('¿Limpiar todas las horas de estudio asignadas en este día?');
   if (!ok) return;
   getDay(currentDate).estudio = {};
@@ -3462,10 +3838,10 @@ document.getElementById('clearEstudio').onclick = async () => {
 };
 
 document.getElementById('clearDay').onclick = async () => {
-  if (isLocked) return;
+  if (!canEditDayNow()) return;
   const ok = await showAppConfirm(`¿Borrar todo el contenido (trabajo, estudio, notas y evaluaciones) del ${formatDate(currentDate)}?`);
   if (!ok) return;
-  state.days[currentDate] = { trabajo: {}, estudio: {}, priority: '', evaluations: [], notes: [] };
+  state.days[currentDate] = { trabajo: {}, estudio: {}, evaluations: [], notes: [] };
   save(); renderDay(); renderWeek(); renderCalendar();
 };
 
@@ -3541,16 +3917,16 @@ document.getElementById('openPattern').onclick = () => {
   patternModal.classList.add('open');
 };
 document.getElementById('patAddBtn').onclick = async () => {
-  if (draftPatterns.length >= 5) { await showAppAlert('Máximo 5 trabajos.'); return; }
+  if (draftPatterns.length >= MAX_JOBS) { await showAppAlert(`Máximo ${MAX_JOBS} trabajos.`); return; }
   const newIdx = draftPatterns.length;
-  draftPatterns.push({ 
-    name: 'Trabajo ' + (newIdx + 1), 
+  draftPatterns.push({
+    name: 'Trabajo ' + (newIdx + 1),
     color: DEFAULT_JOB_COLORS[newIdx % DEFAULT_JOB_COLORS.length],
-    enabled: true, 
-    startDate: '2026-10-11', 
-    endDate: '', 
-    workDays: 1, 
-    restDays: 3 
+    enabled: true,
+    startDate: '2026-10-11',
+    endDate: '',
+    workDays: 1,
+    restDays: 3
   });
   renderPatternsEditor();
 };
@@ -3741,7 +4117,7 @@ function makeManualDayCell(y, m, d, otherMonth) {
 const repeatModal = document.getElementById('repeatModal');
 const DIAS = ['domingo','lunes','martes','mi\u00e9rcoles','jueves','viernes','s\u00e1bado'];
 document.getElementById('repeatStudy').onclick = () => {
-  if (isLocked) return;
+  if (!canEditDayNow()) return;
   const d = parseISO(currentDate);
   const wd = d.getDay();
   document.getElementById('repWeekday').textContent = DIAS[wd];
@@ -3827,7 +4203,7 @@ document.getElementById('blkCancel').onclick = () => blocksModal.classList.remov
 document.getElementById('blkSave').onclick = async () => {
   if (draftBlocks.length === 0) { await showAppAlert('Añade un bloque.'); return; }
   state.blocks = JSON.parse(JSON.stringify(draftBlocks));
-  save(); blocksModal.classList.remove('open'); 
+  save(); blocksModal.classList.remove('open');
   if (document.getElementById('dayView').classList.contains('active-view')) renderDay();
   else if (document.getElementById('weekView').classList.contains('active-view')) renderWeek();
   await showAppAlert('Bloques guardados.');
